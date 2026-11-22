@@ -11433,8 +11433,8 @@
       body.unified-nav-mode .subnav .language-toggle-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; height: 100% !important; min-height: 42px; font-size: 13px !important; color: #52657a !important; }
       body.unified-nav-mode .subnav .language-toggle-btn.active { color: #234b70 !important; }
       body.unified-nav-mode .subnav #overviewDataSourceToggle .language-toggle-btn { font-size: 0 !important; }
-      #overviewDataSourceWatchedBtn::after { content: "Watched"; font-size: 13px; }
-      #overviewDataSourceUsualBtn::after { content: "Usual"; font-size: 13px; }
+      #overviewDataSourceWatchedBtn::after { content: attr(aria-label); font-size: 13px; }
+      #overviewDataSourceUsualBtn::after { content: attr(aria-label); font-size: 13px; }
       .subnav #dataRangeLockBadge { grid-column: 1; grid-row: 1; margin-top: 22px; font-size: 9px; justify-self: start; }
       .subnav #tourTypeLockBadge { grid-column: 1; grid-row: 2; margin-top: 22px; font-size: 9px; justify-self: start; }
       :is(.mobile-nav-toggle, .mobile-filter-toggle):focus-visible { outline: 2px solid #75a5cf; outline-offset: 3px; }
@@ -12155,39 +12155,6 @@
       gap: 24px;
     }
     #otherToolsOtherToursView .other-tours-top-layout > .chart-card { min-width: 0; margin: 0; }
-    #otherToolsOtherToursView .other-tours-mode-toggle {
-      display: flex;
-      width: 100%;
-      box-sizing: border-box;
-      max-width: 100%;
-      gap: 2px;
-      padding: 3px;
-      margin-bottom: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      background: #f6f9fc;
-    }
-    #otherToolsOtherToursView .other-tours-mode-toggle button {
-      flex: 1;
-      min-width: 0;
-      min-height: 32px;
-      padding: 5px 10px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: #61748a;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    #otherToolsOtherToursView .other-tours-mode-toggle button:hover { background: #edf2f7; }
-    #otherToolsOtherToursView .other-tours-mode-toggle button[aria-pressed="true"] {
-      color: #24496c;
-      background: #e5eff9;
-      box-shadow: 0 1px 3px rgba(30, 50, 70, .1);
-    }
-    #otherToolsOtherToursView .other-tours-mode-toggle button:focus-visible { outline: 2px solid #35678f; outline-offset: 2px; }
     #otherToolsOtherToursView .other-tours-group[hidden] { display: none !important; }
     #otherToolsOtherToursView .other-tours-mobile-category { display: none; }
     @media (max-width: 600px) {
@@ -14146,10 +14113,6 @@
       <div class="other-tours-top-layout">
       <section class="chart-card other-tours-selector-card" aria-labelledby="otherToursSelectorTitle">
       <h2 id="otherToursSelectorTitle" class="other-tours-title">Select tour type</h2>
-      <div class="other-tours-mode-toggle" role="group" aria-label="Other tour group">
-        <button type="button" data-other-tour-group="watched" aria-pressed="true">Watched</button>
-        <button type="button" data-other-tour-group="random" aria-pressed="false">Random</button>
-      </div>
       <select id="otherToursCategoryMobile" class="other-tours-mobile-category" aria-label="Tour type" disabled>
         <option value="">Loading tour types…</option>
       </select>
@@ -16026,6 +15989,24 @@ function getOtherToursSortedCategories(categories, keys) {
   return keys.slice().sort((a, b) => (categories[b]?.length || 0) - (categories[a]?.length || 0));
 }
 
+function isOtherToursModeActive() {
+  return activeSection === "otherTools" && activeSubSectionBySection.otherTools === OTHER_TOOLS_OTHER_TOURS_LABEL;
+}
+
+function selectOtherToursGroup(group) {
+  if (!otherToursPayload) return;
+  const panel = document.getElementById("otherToolsOtherToursView");
+  const id = otherToursPayload.playerId;
+  const current = otherToursSelectionsByPlayer.get(id);
+  if (current?.startsWith(`${group}-`)) return;
+  const keys = Array.from(panel.querySelectorAll(`[data-tour-group="${group}"] [data-other-tour]`))
+    .map(option => option.dataset.otherTour);
+  const previous = otherToursCategoryByGroup.get(`${id}:${group}`);
+  selectOtherToursCategory(keys.includes(previous) ? previous : getOtherToursDefaultCategory(otherToursPayload.categories, keys));
+  panel.querySelector(".other-tours-selector-layout").scrollTop = 0;
+  globalThis.AMQAnalytics?.track("filter_changed", { filter: "other_tour_group", value: group });
+}
+
 function selectOtherToursCategory(key) {
   if (!otherToursPayload) return;
   const id = otherToursPayload.playerId;
@@ -16057,9 +16038,6 @@ function updateOtherToursSelector() {
     getOtherToursSortedCategories(otherToursPayload?.categories || {}, Array.from(byKey.keys()))
       .forEach(key => options.appendChild(byKey.get(key)));
   });
-  panel.querySelectorAll("[data-other-tour-group]").forEach(button => {
-    button.setAttribute("aria-pressed", String(button.dataset.otherTourGroup === activeGroup));
-  });
   const mobileSelect = document.getElementById("otherToursCategoryMobile");
   const mobileOptions = Array.from(panel.querySelectorAll(`[data-tour-group="${activeGroup}"] [data-other-tour]`))
     .map(button => {
@@ -16074,6 +16052,7 @@ function updateOtherToursSelector() {
   mobileSelect.value = selected || "";
   mobileSelect.disabled = !otherToursPayload;
   panel.dataset.selectedTour = selected || "";
+  updateOverviewDataSourceToggleUI();
 }
 
 function bindOtherToursSelectorOnce() {
@@ -16090,19 +16069,6 @@ function bindOtherToursSelectorOnce() {
     button.addEventListener("click", () => {
       if (!otherToursPayload) return;
       selectOtherToursCategory(button.dataset.otherTour);
-    });
-  });
-  panel.querySelectorAll("[data-other-tour-group]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (!otherToursPayload) return;
-      const group = button.dataset.otherTourGroup;
-      const current = otherToursSelectionsByPlayer.get(otherToursPayload.playerId);
-      if (current?.startsWith(`${group}-`)) return;
-      const keys = Array.from(panel.querySelectorAll(`[data-tour-group="${group}"] [data-other-tour]`))
-        .map(option => option.dataset.otherTour);
-      const previous = otherToursCategoryByGroup.get(`${otherToursPayload.playerId}:${group}`);
-      selectOtherToursCategory(keys.includes(previous) ? previous : getOtherToursDefaultCategory(otherToursPayload.categories, keys));
-      panel.querySelector(".other-tours-selector-layout").scrollTop = 0;
     });
   });
   document.getElementById("otherToursCategoryMobile").addEventListener("change", event => {
@@ -16187,6 +16153,7 @@ async function renderOtherToursView() {
   const buttons = document.querySelectorAll("#otherToolsOtherToursView [data-other-tour]");
   buttons.forEach(button => { button.disabled = true; });
   otherToursPayload = null;
+  updateOverviewDataSourceToggleUI();
   document.getElementById("otherToursCategoryMobile").disabled = true;
   ++otherToursExportLoadToken;
   clearOtherToursExport();
@@ -18953,23 +18920,30 @@ function renderWeeklyPerformanceView() {
 }
 
 function updateOverviewDataSourceToggleUI() {
+  const isOtherTours = isOtherToursModeActive();
+  const selectedCategory = otherToursSelectionsByPlayer.get(otherToursPayload?.playerId);
+  const mode = isOtherTours ? (selectedCategory?.startsWith("random-") ? "usual" : "watched") : overviewDataSourceMode;
+  const locked = isTourTypeToggleLocked || (isOtherTours && !otherToursPayload);
   if (overviewDataSourceToggle) {
-    const isUsual = overviewDataSourceMode === "usual";
+    overviewDataSourceToggle.setAttribute("aria-label", isOtherTours ? "Other Tours: Watched or Random" : "Data source toggle");
+    const isUsual = mode === "usual";
     overviewDataSourceToggle.classList.toggle("is-usual", isUsual);
   }
   if (overviewDataSourceWatchedBtn) {
-    const isActive = overviewDataSourceMode === "watched";
+    const isActive = mode === "watched";
     overviewDataSourceWatchedBtn.classList.toggle("active", isActive);
     overviewDataSourceWatchedBtn.setAttribute("aria-pressed", isActive ? "true" : "false");
-    overviewDataSourceWatchedBtn.disabled = isTourTypeToggleLocked;
-    overviewDataSourceWatchedBtn.setAttribute("aria-disabled", isTourTypeToggleLocked ? "true" : "false");
+    overviewDataSourceWatchedBtn.disabled = locked;
+    overviewDataSourceWatchedBtn.setAttribute("aria-disabled", locked ? "true" : "false");
   }
   if (overviewDataSourceUsualBtn) {
-    const isActive = overviewDataSourceMode === "usual";
+    overviewDataSourceUsualBtn.textContent = isOtherTours ? "R" : "U";
+    overviewDataSourceUsualBtn.setAttribute("aria-label", isOtherTours ? "Random" : "Usual");
+    const isActive = mode === "usual";
     overviewDataSourceUsualBtn.classList.toggle("active", isActive);
     overviewDataSourceUsualBtn.setAttribute("aria-pressed", isActive ? "true" : "false");
-    overviewDataSourceUsualBtn.disabled = isTourTypeToggleLocked;
-    overviewDataSourceUsualBtn.setAttribute("aria-disabled", isTourTypeToggleLocked ? "true" : "false");
+    overviewDataSourceUsualBtn.disabled = locked;
+    overviewDataSourceUsualBtn.setAttribute("aria-disabled", locked ? "true" : "false");
   }
   updateAntStatsToggleUI();
 }
@@ -19112,6 +19086,7 @@ if (overviewLanguageEnBtn && overviewLanguageJpBtn) {
 if (overviewDataSourceWatchedBtn && overviewDataSourceUsualBtn) {
   updateOverviewDataSourceToggleUI();
   overviewDataSourceWatchedBtn.addEventListener("click", () => {
+    if (isOtherToursModeActive()) { selectOtherToursGroup("watched"); return; }
     if (isTourTypeToggleLocked) return;
     hasManuallySelectedTourMode = true;
     if (overviewDataSourceMode === "watched") return;
@@ -19155,6 +19130,7 @@ if (overviewDataSourceWatchedBtn && overviewDataSourceUsualBtn) {
     }
   });
   overviewDataSourceUsualBtn.addEventListener("click", () => {
+    if (isOtherToursModeActive()) { selectOtherToursGroup("random"); return; }
     if (isTourTypeToggleLocked) return;
     hasManuallySelectedTourMode = true;
     if (overviewDataSourceMode === "usual") return;
@@ -44864,7 +44840,7 @@ function initializeMobileNavigation() {
       else link.removeAttribute("aria-current");
     });
     const source = document.getElementById("overviewDataSourceUsualBtn");
-    const mode = source?.getAttribute("aria-pressed") === "true" ? "Usual" : "Watched";
+    const mode = source?.getAttribute("aria-pressed") === "true" ? (source.getAttribute("aria-label") || "Usual") : "Watched";
     const ant = document.getElementById("antStatsToggle")?.getAttribute("aria-pressed") === "true";
     document.getElementById("mobileFilterMode").textContent = ant ? "ANT" : mode;
     const range = document.getElementById("dataRangeSelect");
