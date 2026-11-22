@@ -3285,10 +3285,10 @@
     :is(#overviewLatestTourView, #originalTourWhatIfView) .latest-tour-what-if-table { display: none; margin: 0; }
     :is(#overviewLatestTourView, #originalTourWhatIfView) :is(#overviewLatestTourWhatIfTable, #originalTourWhatIfTable) .latest-tour-what-if-player > td:not([data-stat-heat]) { font-weight: 400 !important; background-image: linear-gradient(rgba(254, 232, 179, 0.5), rgba(254, 232, 179, 0.5)) !important; }
     :is(#overviewLatestTourView, #originalTourWhatIfView) :is(#overviewLatestTourWhatIfTable, #originalTourWhatIfTable) .latest-tour-what-if-original > td:not([data-stat-heat]) { font-weight: 400 !important; background-image: linear-gradient(rgba(191, 219, 254, 0.5), rgba(191, 219, 254, 0.5)) !important; }
-    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable) .what-if-sort-button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
-    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable) .what-if-sort-indicator { display: inline-block; width: 10px; flex: 0 0 10px; font-size: 9px; }
-    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable) .what-if-sort-button:hover { color: #2563eb; }
-    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable) .what-if-sort-button:focus-visible { outline: 2px solid #82afd0; outline-offset: 4px; border-radius: 2px; }
+    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable, #otherToursStatsExportWrap) .what-if-sort-button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable, #otherToursStatsExportWrap) .what-if-sort-indicator { display: inline-block; width: 10px; flex: 0 0 10px; font-size: 9px; }
+    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable, #otherToursStatsExportWrap) .what-if-sort-button:hover { color: #2563eb; }
+    :is(#overviewLatestTourWhatIfTable, #originalTourRawDataWrap, #originalTourWhatIfTable, #otherToursStatsExportWrap) .what-if-sort-button:focus-visible { outline: 2px solid #82afd0; outline-offset: 4px; border-radius: 2px; }
     :is(#overviewLatestTourView, #originalTourWhatIfView) .latest-tour-what-if-row-label { margin-left: 8px; color: #536881; font-size: 11px; font-weight: 400; }
     :is(#overviewLatestTourView, #originalTourWhatIfView) .latest-tour-what-if-note { color: #6b7d91; font-size: 12px; line-height: 1.6; margin: 12px 0 0; }
     :is(#overviewLatestTourView, #originalTourWhatIfView) .latest-tour-what-if-songs { margin-top: 14px; color: #536881; font-size: 13px; line-height: 1.7; }
@@ -8559,10 +8559,6 @@
       height: 36px !important;
     }
 
-    #otherToolsSection #playerDatabaseSearchInput {
-      background: #f1f5f9 !important;
-    }
-
     #otherToolsSection .player-database-input:focus {
       outline: 2px solid #93c5fd !important;
       outline-offset: 1px !important;
@@ -12145,6 +12141,176 @@
       #overviewLatestTourView .latest-tour-repeat-filter { margin-left: 0; align-self: flex-start; }
     }
 
+
+    /* Other Tours selection and per-player performance history. */
+    #otherToolsOtherToursView .other-tours-title {
+      margin: 0 0 22px;
+      color: #334155;
+      font-size: 20px;
+    }
+    #otherToolsOtherToursView .other-tours-top-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      align-items: stretch;
+      gap: 24px;
+    }
+    #otherToolsOtherToursView .other-tours-top-layout > .chart-card { min-width: 0; margin: 0; }
+    #otherToolsOtherToursView .other-tours-mode-toggle {
+      display: flex;
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 100%;
+      gap: 2px;
+      padding: 3px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f6f9fc;
+    }
+    #otherToolsOtherToursView .other-tours-mode-toggle button {
+      flex: 1;
+      min-width: 0;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #61748a;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #otherToolsOtherToursView .other-tours-mode-toggle button:hover { background: #edf2f7; }
+    #otherToolsOtherToursView .other-tours-mode-toggle button[aria-pressed="true"] {
+      color: #24496c;
+      background: #e5eff9;
+      box-shadow: 0 1px 3px rgba(30, 50, 70, .1);
+    }
+    #otherToolsOtherToursView .other-tours-mode-toggle button:focus-visible { outline: 2px solid #35678f; outline-offset: 2px; }
+    #otherToolsOtherToursView .other-tours-group[hidden] { display: none !important; }
+    #otherToolsOtherToursView .other-tours-mobile-category { display: none; }
+    @media (max-width: 600px) {
+      #otherToolsOtherToursView .other-tours-selector-layout { display: none; }
+      #otherToolsOtherToursView .other-tours-mobile-category { display: block; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; font: inherit; font-size: 16px; }
+    }
+    #otherToolsOtherToursView .other-tours-selector-layout {
+      max-height: 352px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding: 2px 5px 3px 2px;
+    }
+    #otherToolsOtherToursView .other-tours-group {
+      --tour-accent: #35678f;
+      --tour-soft: #e9f2fa;
+      --tour-line: #bed2e3;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      min-width: 0;
+      background: transparent;
+    }
+    #otherToolsOtherToursView .other-tours-options { display: flex; flex-direction: column; gap: 8px; }
+    #otherToolsOtherToursView .other-tours-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      min-height: 46px;
+      padding: 9px 12px;
+      overflow-wrap: anywhere;
+      border: 1px solid #dce4ec;
+      border-radius: 12px;
+      background: #fff;
+      color: #475569;
+      font: inherit;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    #otherToolsOtherToursView .other-tours-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      background: #f0f4f8;
+      color: #61748a;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+    #otherToolsOtherToursView .other-tours-option[data-empty="true"] { color: #8290a0; background: #fafbfd; }
+    #otherToolsOtherToursView .other-tours-option[data-empty="true"] .other-tours-count { background: #f2f5f8; color: #94a0ae; }
+    #otherToolsOtherToursView .other-tours-option:hover {
+      background: #f5f8fb;
+      border-color: var(--tour-line);
+      color: #334155;
+    }
+    #otherToolsOtherToursView .other-tours-option[aria-pressed="true"] {
+      background: #f0f6fc;
+      border-color: #a9c2da;
+      box-shadow: none;
+      color: #365f82;
+      font-weight: 600;
+    }
+    #otherToolsOtherToursView .other-tours-option[aria-pressed="true"] .other-tours-count {
+      background: #dfeaf5;
+      color: #365f82;
+    }
+    #otherToolsOtherToursView .other-tours-option:focus-visible { outline: 2px solid var(--tour-accent); outline-offset: 3px; }
+    #otherToolsOtherToursView .other-tours-option:disabled { cursor: wait; }
+    @media (max-width: 900px) {
+      #otherToolsOtherToursView .other-tours-top-layout { grid-template-columns: minmax(0, 1fr); }
+      #otherToolsOtherToursView .other-tours-selector-layout { max-height: 264px; }
+      #otherToolsOtherToursView .other-tours-option { min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #otherToolsOtherToursView .other-tours-option { transition: none; }
+    }
+
+    #otherToolsOtherToursView > .chart-card { min-width: 0; margin: 0; }
+    #otherToolsOtherToursView > .other-tours-stats-export { margin-top: 24px; }
+    #otherToursChartCard > .chart-header { flex-wrap: wrap; }
+    #otherToolsOtherToursView .other-tours-chart-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    #otherToolsOtherToursView .other-tours-chart-metric-subtitle { margin-top: 7px; color: #64748b; font-size: 14px; font-weight: 400; line-height: 1.4; }
+    #otherToolsOtherToursView .other-tours-chart-metric-subtitle:empty { display: none; }
+    #otherToolsOtherToursView .other-tours-metric-label { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 13px; }
+    #otherToolsOtherToursView #otherToursMetric { max-width: 210px; min-height: 38px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font: inherit; }
+    #otherToolsOtherToursView #otherToursChartWrap { height: 380px; width: 100%; }
+    #otherToolsOtherToursView .other-tours-chart-status { color: #64748b; font-size: 13px; margin: 0 0 12px; }
+    #otherToolsOtherToursView .other-tours-chart-status:empty { display: none; }
+    #otherToolsOtherToursView .other-tours-chart-status[data-error="true"] { color: #ad522c; }
+    @media (max-width: 600px) {
+      #otherToursChartCard > .chart-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+      #otherToolsOtherToursView .other-tours-chart-heading { min-width: 0; }
+      #otherToolsOtherToursView .other-tours-chart-controls { width: 100%; min-width: 0; align-items: flex-end; gap: 6px; }
+      #otherToolsOtherToursView .other-tours-chart-controls .chart-meta { margin: 0; text-align: right; font-size: 14px; }
+      #otherToolsOtherToursView .other-tours-metric-label { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; width: 100%; min-width: 0; font-size: 12px; }
+      #otherToolsOtherToursView #otherToursMetric { width: 100%; max-width: 185px; min-width: 0; box-sizing: border-box; min-height: 40px; font-size: 16px; }
+      #otherToolsOtherToursView #otherToursChartWrap { height: 340px; }
+    }
+
+    #otherToolsOtherToursView .other-tours-stats-export .chart-title { margin: 0; }
+    #otherToolsOtherToursView .other-tours-export-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    #otherToolsOtherToursView .other-tours-export-controls label { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 13px; }
+    #otherToolsOtherToursView .other-tours-export-controls select { max-width: 245px; min-height: 38px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font: inherit; }
+    @media (max-width: 600px) {
+      #otherToursStatsExportCard > .chart-header { position: relative; display: block; }
+      #otherToolsOtherToursView .other-tours-export-heading { padding-right: 44px; }
+      #otherToolsOtherToursView .other-tours-export-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+      #otherToolsOtherToursView .other-tours-export-controls label { flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+      #otherToolsOtherToursView .other-tours-export-controls label[for="otherToursExportColor"] { align-items: flex-end; }
+      #otherToolsOtherToursView .other-tours-export-controls select { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; min-height: 44px; }
+      #otherToolsOtherToursView #otherToursExportDownload { position: absolute; top: 0; right: 0; }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -13787,9 +13953,9 @@
         </div>
       </div>
       <section id="playerDatabasePlayersPanel" aria-labelledby="playerDatabasePlayersHeading">
-        <h3 id="playerDatabasePlayersHeading" class="player-database-section-heading">Players</h3>
         <div class="player-database-toolbar">
           <div class="player-database-field player-database-search-field">
+            <label id="playerDatabasePlayersHeading" class="player-database-label" for="playerDatabaseSearchInput">Search players</label>
             <div class="player-database-search-wrap">
               <input id="playerDatabaseSearchInput" class="player-database-input" type="text" aria-labelledby="playerDatabasePlayersHeading" placeholder="Search one or multiple players..." autocomplete="off">
               <div id="playerDatabaseInlineSuggestion" class="player-database-inline-suggestion" aria-hidden="true"></div>
@@ -13976,6 +14142,108 @@
       </div>
       <div id="originalTourWhatIfView" style="display:none;"></div>
     </div>
+    <section id="otherToolsOtherToursView" style="display:none;" aria-label="Other Tours">
+      <div class="other-tours-top-layout">
+      <section class="chart-card other-tours-selector-card" aria-labelledby="otherToursSelectorTitle">
+      <h2 id="otherToursSelectorTitle" class="other-tours-title">Select tour type</h2>
+      <div class="other-tours-mode-toggle" role="group" aria-label="Other tour group">
+        <button type="button" data-other-tour-group="watched" aria-pressed="true">Watched</button>
+        <button type="button" data-other-tour-group="random" aria-pressed="false">Random</button>
+      </div>
+      <select id="otherToursCategoryMobile" class="other-tours-mobile-category" aria-label="Tour type" disabled>
+        <option value="">Loading tour types…</option>
+      </select>
+      <div class="other-tours-selector-layout">
+      <section class="other-tours-group" data-tour-group="watched" aria-label="Watched categories">
+        <div class="other-tours-options" role="group" aria-label="Watched tour types">
+          <button type="button" class="other-tours-option" data-other-tour="watched-op" aria-label="Watched OP" aria-pressed="true">OP</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-ed" aria-label="Watched ED" aria-pressed="false">ED</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-oped" aria-label="Watched OP + ED" aria-pressed="false">OP + ED</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-in" aria-label="Watched IN" aria-pressed="false">IN</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-in-no-chanting" aria-label="Watched IN (no chanting)" aria-pressed="false">IN (no chanting)</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-2plus8" aria-label="Watched 2+8s" aria-pressed="false">2+8s</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-5s" aria-label="Watched 5s" aria-pressed="false">5s</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-through-2009" aria-label="Watched X-2009" aria-pressed="false">X-2009</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-0-100" aria-label="Watched 0–100" aria-pressed="false">0–100</button>
+          <button type="button" class="other-tours-option" data-other-tour="watched-0-100-op" aria-label="Watched 0–100 OP" aria-pressed="false">0–100 OP</button>
+        </div>
+      </section>
+      <section class="other-tours-group" data-tour-group="random" aria-label="Random categories" hidden>
+        <div class="other-tours-options" role="group" aria-label="Random tour types">
+          <button type="button" class="other-tours-option" data-other-tour="random-op" aria-label="Random OP" aria-pressed="false">OP</button>
+          <button type="button" class="other-tours-option" data-other-tour="random-ed" aria-label="Random ED" aria-pressed="false">ED</button>
+          <button type="button" class="other-tours-option" data-other-tour="random-in" aria-label="Random IN" aria-pressed="false">IN</button>
+          <button type="button" class="other-tours-option" data-other-tour="random-oped" aria-label="Random OP + ED" aria-pressed="false">OP + ED</button>
+          <button type="button" class="other-tours-option" data-other-tour="random-chanting" aria-label="Random Chanting" aria-pressed="false">Chanting</button>
+        </div>
+      </section>
+      </div>
+      </section>
+
+      <section id="otherToursChartCard" class="chart-card other-tours-chart-card" aria-label="Selected tour statistics">
+        <div class="chart-header">
+          <div class="other-tours-chart-heading">
+            <div id="otherToursChartTitle" class="chart-title">Tour history</div>
+            <div id="otherToursChartMetricSubtitle" class="other-tours-chart-metric-subtitle"></div>
+          </div>
+          <div class="other-tours-chart-controls">
+            <span id="otherToursChartMeta" class="chart-meta">Loading tours…</span>
+            <label class="other-tours-metric-label" for="otherToursMetric">
+              <select id="otherToursMetric" aria-label="Other Tours metric">
+              <option value="Guess rate" data-suffix="%">Guess rate</option>
+              <option value="Usefulness" data-suffix="">Usefulness</option>
+              <option value="Rank" data-suffix="">Rank</option>
+              <option value="erigs" data-suffix="">ERigs</option>
+              <option value="0/8s" data-suffix="">0/8s</option>
+              <option value="7/8s" data-suffix="">7/8s</option>
+              <option value="avg/8" data-suffix="">Avg / 8</option>
+              <option value="# 3/8s or below" data-suffix="">3/8s or below</option>
+              <option value="OP guess rate" data-suffix="%">OP guess rate</option>
+              <option value="ED guess rate" data-suffix="%">ED guess rate</option>
+              <option value="IN guess rate" data-suffix="%">IN guess rate</option>
+              <option value="Lives taken" data-suffix="">Lives taken</option>
+              <option value="Lives saved" data-suffix="">Lives saved</option>
+              <option value="Total hit" data-suffix="">Correct answers</option>
+              <option value="Total songs" data-suffix="">Songs encountered</option>
+              <option value="Onlist" data-suffix="%">Onlist</option>
+              <option value="Offlist" data-suffix="%">Offlist</option>
+              <option value="Rig %" data-suffix="%">Rig rate</option>
+              <option value="Rigs" data-suffix="">Rigs</option>
+              <option value="Solo rigs" data-suffix="">Solo rigs</option>
+              <option value="Missed solos" data-suffix="">Missed solos</option>
+              <option value="Rigs hit" data-suffix="">Rigs hit</option>
+              <option value="Rigs missed" data-suffix="">Rigs missed</option>
+              <option value="Lives lost on rigs" data-suffix="">Lives lost on rigs</option>
+              <option value="Offlist erigs" data-suffix="">Offlist ERigs</option>
+              <option value="avg/8 of your rigs" data-suffix="">Avg / 8 of your rigs</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p id="otherToursChartStatus" class="other-tours-chart-status" role="status" aria-live="polite"></p>
+        <button id="otherToursRetry" class="search-songs-button" type="button" hidden>Retry</button>
+        <div id="otherToursChartWrap" class="chart-wrap"><canvas id="otherToursChart" aria-label="Selected tour time series" role="img"></canvas></div>
+      </section>
+      </div>
+      <section id="otherToursStatsExportCard" class="chart-card other-tours-stats-export" aria-labelledby="otherToursStatsExportTitle">
+        <div class="chart-header">
+          <div class="other-tours-export-heading">
+            <h3 id="otherToursStatsExportTitle" class="chart-title">Stats export</h3>
+            <div id="otherToursStatsExportDate" class="other-tours-chart-metric-subtitle"></div>
+          </div>
+          <div class="other-tours-export-controls">
+            <label for="otherToursExportTour">Tour <select id="otherToursExportTour" aria-label="Other Tours export tour" disabled></select></label>
+            <label for="otherToursExportColor">Color <select id="otherToursExportColor" aria-label="Other Tours export color">
+              <option value="extremes">Top/Bottom 3</option><option value="gradient">Gradient</option>
+            </select></label>
+            <span id="otherToursExportDownload"></span>
+          </div>
+        </div>
+        <p id="otherToursExportStatus" class="other-tours-chart-status" role="status" aria-live="polite"></p>
+        <button id="otherToursExportRetry" class="search-songs-button" type="button" hidden>Retry stats export</button>
+        <div id="otherToursStatsExportWrap" class="original-tour-raw-wrap" role="region" aria-label="Full selected tour stats export" tabindex="0"></div>
+      </section>
+    </section>
     <div id="otherToolsChangelogView" class="chart-card" style="display:none;">
       <div class="chart-header">
         <div>
@@ -14020,7 +14288,7 @@
   </div>
 </div>
 
-<script src="analytics.js?v=20261112-what-if-replay"></script>
+<script src="analytics.js?v=20261119-other-tours"></script>
 <script src="assets/js/latest-tour-what-if.js?v=20261119-complete-snapshot"></script>
 <script>
 const isLocalDataContext =
@@ -14432,6 +14700,15 @@ const relearnAudioProgressRange = document.getElementById("relearnAudioProgressR
 const relearnAudioProgressCurrent = document.getElementById("relearnAudioProgressCurrent");
 const relearnAudioProgressDuration = document.getElementById("relearnAudioProgressDuration");
 let fullUserData = [];
+const otherToursExportPromises = new Map();
+const otherToursExportSelections = new Map();
+let otherToursExportLoadToken = 0;
+const otherToursDataPromises = new Map();
+const otherToursSelectionsByPlayer = new Map();
+const otherToursCategoryByGroup = new Map();
+let otherToursPayload = null;
+let otherToursChart = null;
+let otherToursLoadToken = 0;
 let guessChart = null;
 let overviewTrendMode = "regular";
 let overviewTrendRecords = [];
@@ -14579,6 +14856,9 @@ let tourWhatIfShouldKnowPromise = null;
 let singleTourActiveSubpage = "select";
 const originalTourSheetRowsByTourIdCache = new Map();
 const originalTourSheetLoadPromises = new Map();
+const originalTourFullModes = new Set();
+const originalTourManifestPromises = new Map();
+const originalTourPartPromises = new Map();
 let originalTourSongResultMode = "all";
 let originalTourSongSearchQuery = "";
 let originalTourSongFilterMode = "all";
@@ -14597,6 +14877,7 @@ let byEraScaleType = "linear";
 let byEraSeasonDataMode = "count";
 let overviewDataMode = "count";
 let overviewDataSourceMode = "watched";
+let hasManuallySelectedTourMode = false;
 let includeAntStatsMode = false;
 let isTourTypeToggleLocked = false;
 let overviewLanguageMode = "en";
@@ -14970,6 +15251,7 @@ const knowledgeWindowFileByRange = {
 ------------------------- */
 const OTHER_TOOLS_PLAYER_DATABASE_LABEL = "Player database";
 const OTHER_TOOLS_SINGLE_TOUR_LABEL = "Single Tour";
+const OTHER_TOOLS_OTHER_TOURS_LABEL = "Other Tours";
 
 const secondaryNavBySection = {
   overview: [],
@@ -14977,7 +15259,7 @@ const secondaryNavBySection = {
   knowledge: ["Artist Familiarity", "Tag Familiarity", "Seasonal Comparison"],
   insights: ["Relearn Tracker", "By never correct", "By Wrong Guess", "Playlists"],
   social: ["Synergy", "Rivals", "Team Contributions", "Rig / List analysis"],
-  otherTools: ["Search songs", "Search song frequency", OTHER_TOOLS_PLAYER_DATABASE_LABEL, OTHER_TOOLS_SINGLE_TOUR_LABEL, "Changelog"]
+  otherTools: ["Search songs", "Search song frequency", OTHER_TOOLS_PLAYER_DATABASE_LABEL, OTHER_TOOLS_SINGLE_TOUR_LABEL, OTHER_TOOLS_OTHER_TOURS_LABEL, "Changelog"]
 };
 
 function normalizePlaylistsPlayerName(value) {
@@ -15729,6 +16011,354 @@ function scheduleSocialSubSectionRender(subSection) {
   }
 }
 
+function getOtherToursDefaultCategory(categories, keys) {
+  return keys.reduce((best, key) => (categories[key]?.length || 0) > (categories[best]?.length || 0) ? key : best, keys[0] || "");
+}
+
+function clearOtherToursChart() {
+  if (!otherToursChart) return;
+  otherToursChart.$trendZoomBrushCleanup?.();
+  otherToursChart.destroy();
+  otherToursChart = null;
+}
+
+function getOtherToursSortedCategories(categories, keys) {
+  return keys.slice().sort((a, b) => (categories[b]?.length || 0) - (categories[a]?.length || 0));
+}
+
+function selectOtherToursCategory(key) {
+  if (!otherToursPayload) return;
+  const id = otherToursPayload.playerId;
+  otherToursSelectionsByPlayer.set(id, key);
+  otherToursCategoryByGroup.set(`${id}:${key.startsWith("random-") ? "random" : "watched"}`, key);
+  updateOtherToursSelector();
+  renderOtherToursChart();
+  updateOtherToursExportSelection();
+}
+
+function updateOtherToursSelector() {
+  const panel = document.getElementById("otherToolsOtherToursView");
+  const selected = otherToursSelectionsByPlayer.get(otherToursPayload?.playerId);
+  panel.querySelectorAll("[data-other-tour]").forEach(button => {
+    const key = button.dataset.otherTour;
+    const count = otherToursPayload?.categories[key]?.length || 0;
+    button.setAttribute("aria-pressed", String(key === selected));
+    button.dataset.empty = String(count === 0);
+    button.setAttribute("aria-label", `${button.dataset.tourLabel}, ${count} tours`);
+    button.querySelector(".other-tours-count").textContent = String(count);
+  });
+  const activeGroup = selected?.startsWith("random-") ? "random" : "watched";
+  panel.querySelectorAll("[data-tour-group]").forEach(group => {
+    group.hidden = group.dataset.tourGroup !== activeGroup;
+    const options = group.querySelector(".other-tours-options");
+    const buttons = Array.from(options.querySelectorAll("[data-other-tour]"))
+      .sort((a, b) => Number(a.dataset.categoryOrder) - Number(b.dataset.categoryOrder));
+    const byKey = new Map(buttons.map(button => [button.dataset.otherTour, button]));
+    getOtherToursSortedCategories(otherToursPayload?.categories || {}, Array.from(byKey.keys()))
+      .forEach(key => options.appendChild(byKey.get(key)));
+  });
+  panel.querySelectorAll("[data-other-tour-group]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.otherTourGroup === activeGroup));
+  });
+  const mobileSelect = document.getElementById("otherToursCategoryMobile");
+  const mobileOptions = Array.from(panel.querySelectorAll(`[data-tour-group="${activeGroup}"] [data-other-tour]`))
+    .map(button => {
+      const option = document.createElement("option");
+      const count = otherToursPayload?.categories[button.dataset.otherTour]?.length || 0;
+      option.value = button.dataset.otherTour;
+      option.textContent = `${button.dataset.tourLabel.replace(/^(Watched|Random)\s+/, "")} (${count} ${count === 1 ? "tour" : "tours"})`;
+      if (!count) option.style.color = "#94a0ae";
+      return option;
+    });
+  mobileSelect.replaceChildren(...mobileOptions);
+  mobileSelect.value = selected || "";
+  mobileSelect.disabled = !otherToursPayload;
+  panel.dataset.selectedTour = selected || "";
+}
+
+function bindOtherToursSelectorOnce() {
+  const panel = document.getElementById("otherToolsOtherToursView");
+  if (!panel || panel.dataset.bound === "true") return;
+  panel.dataset.bound = "true";
+  panel.querySelectorAll("[data-other-tour]").forEach((button, index) => {
+    button.dataset.categoryOrder = String(index);
+    button.dataset.tourLabel = button.getAttribute("aria-label");
+    const count = document.createElement("span");
+    count.className = "other-tours-count";
+    count.setAttribute("aria-hidden", "true");
+    button.appendChild(count);
+    button.addEventListener("click", () => {
+      if (!otherToursPayload) return;
+      selectOtherToursCategory(button.dataset.otherTour);
+    });
+  });
+  panel.querySelectorAll("[data-other-tour-group]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (!otherToursPayload) return;
+      const group = button.dataset.otherTourGroup;
+      const current = otherToursSelectionsByPlayer.get(otherToursPayload.playerId);
+      if (current?.startsWith(`${group}-`)) return;
+      const keys = Array.from(panel.querySelectorAll(`[data-tour-group="${group}"] [data-other-tour]`))
+        .map(option => option.dataset.otherTour);
+      const previous = otherToursCategoryByGroup.get(`${otherToursPayload.playerId}:${group}`);
+      selectOtherToursCategory(keys.includes(previous) ? previous : getOtherToursDefaultCategory(otherToursPayload.categories, keys));
+      panel.querySelector(".other-tours-selector-layout").scrollTop = 0;
+    });
+  });
+  document.getElementById("otherToursCategoryMobile").addEventListener("change", event => {
+    if (otherToursPayload) selectOtherToursCategory(event.target.value);
+  });
+  document.getElementById("otherToursExportDownload").innerHTML = getTourTableDownloadButtonMarkup("otherToursStatsExportWrap");
+  document.getElementById("otherToursExportTour").addEventListener("change", renderOtherToursExport);
+  document.getElementById("otherToursExportColor").addEventListener("change", renderOtherToursExport);
+  document.getElementById("otherToursExportRetry").addEventListener("click", renderOtherToursExport);
+  document.getElementById("otherToursMetric").addEventListener("change", renderOtherToursChart);
+  document.getElementById("otherToursRetry").addEventListener("click", renderOtherToursView);
+}
+
+function updateOtherToursMetricOptions(rows) {
+  const select = document.getElementById("otherToursMetric");
+  const available = Array.from(select.options).filter(option => {
+    const hasValue = rows.some(row => typeof row[option.value] === "number"
+      && Number.isFinite(row[option.value]) && row[option.value] !== 0);
+    option.hidden = !hasValue;
+    option.disabled = !hasValue;
+    return hasValue;
+  });
+  select.disabled = !available.length;
+  if (!available.some(option => option.value === select.value)) {
+    select.value = available.find(option => option.value === "Guess rate")?.value || available[0]?.value || "";
+  }
+}
+
+function renderOtherToursChart() {
+  if (!otherToursPayload) return;
+  const key = otherToursSelectionsByPlayer.get(otherToursPayload.playerId);
+  const button = document.querySelector(`[data-other-tour="${key}"]`);
+  const select = document.getElementById("otherToursMetric");
+  const allRows = otherToursPayload.categories[key] || [];
+  updateOtherToursMetricOptions(allRows);
+  const field = select.value;
+  const option = select.selectedOptions[0];
+  const rows = allRows.filter(row => typeof row[field] === "number" && Number.isFinite(row[field]));
+  const meta = document.getElementById("otherToursChartMeta");
+  const status = document.getElementById("otherToursChartStatus");
+  status.dataset.error = "false";
+  status.textContent = "";
+  document.getElementById("otherToursRetry").hidden = true;
+  document.getElementById("otherToursChartTitle").textContent = button?.dataset.tourLabel || "Tour history";
+  document.getElementById("otherToursChartMetricSubtitle").textContent = option?.textContent || "";
+  meta.textContent = `Found ${rows.length} tours`;
+  document.getElementById("otherToursChartWrap").hidden = !rows.length;
+  if (!rows.length) {
+    clearOtherToursChart();
+    status.textContent = allRows.length ? "This metric is not available for these tours." : "You have no recorded tours in this category.";
+    return;
+  }
+  otherToursChart = renderTrendChart(otherToursChart, "otherToursChart", rows.map(row => row.Timestamp),
+    rows.map(row => row[field]), option.textContent, option.textContent + (option.dataset.suffix ? " (%)" : ""),
+    {suffix: option.dataset.suffix || "", metaElementId: "otherToursChartMeta", showCurvedTrend: field === "Guess rate"});
+  if (rows.length === 1) { otherToursChart.data.datasets[0].pointRadius = 4; otherToursChart.update("none"); }
+  // Keep observations from the two usefulness systems, but never draw a line or
+  // fit a shared trend across the change in formula.
+  if (field === "Usefulness") {
+    const cutoff = "2026-02-16 06:17:45";
+    const earlier = rows.some(row => row.Timestamp < cutoff);
+    const later = rows.some(row => row.Timestamp >= cutoff);
+    if (earlier && later) {
+      const base = otherToursChart.data.datasets[0];
+      otherToursChart.data.datasets = [
+        {...base, label: "Usefulness (earlier formula)", data: rows.map(row => row.Timestamp < cutoff ? row[field] : null), spanGaps: false},
+        {...base, label: "Usefulness (current formula)", data: rows.map(row => row.Timestamp >= cutoff ? row[field] : null), spanGaps: false,
+          borderColor: "#13856c", backgroundColor: "rgba(19,133,108,0.12)", _opacityBaseStyles: {...base._opacityBaseStyles, borderColor: "#13856c"}}
+      ];
+      status.textContent = "Usefulness uses different formulas before and from 2026-02-16. The two periods are shown separately.";
+      otherToursChart.update("none");
+    }
+  }
+  if (rows.length !== allRows.length) status.textContent += `${status.textContent ? " " : ""}${allRows.length - rows.length} tours have no value for this metric.`;
+}
+
+async function renderOtherToursView() {
+  bindOtherToursSelectorOnce();
+  const token = ++otherToursLoadToken;
+  const status = document.getElementById("otherToursChartStatus");
+  const meta = document.getElementById("otherToursChartMeta");
+  const buttons = document.querySelectorAll("#otherToolsOtherToursView [data-other-tour]");
+  buttons.forEach(button => { button.disabled = true; });
+  otherToursPayload = null;
+  document.getElementById("otherToursCategoryMobile").disabled = true;
+  ++otherToursExportLoadToken;
+  clearOtherToursExport();
+  document.getElementById("otherToursExportTour").disabled = true;
+  document.getElementById("otherToursExportStatus").textContent = "Loading tour history…";
+  clearOtherToursChart();
+  document.getElementById("otherToursChartWrap").hidden = true;
+  document.getElementById("otherToursRetry").hidden = true;
+  status.dataset.error = "false";
+  status.textContent = "Loading tour history…";
+  meta.textContent = "";
+  const current = () => token === otherToursLoadToken && activeSection === "otherTools"
+    && activeSubSectionBySection.otherTools === OTHER_TOOLS_OTHER_TOURS_LABEL;
+  try {
+    const player = await getPlayerEntryByName(currentDisplayName || currentStatKey || username);
+    if (!player?.playerId) throw new Error("Could not identify this player.");
+    const id = String(player.playerId);
+    if (!otherToursDataPromises.has(id)) {
+      const promise = (async () => {
+        const response = await fetch(dataUrl(`players/${encodeURIComponent(id)}/other_tours.json`));
+        if (!response.ok) throw new Error("Other Tours data could not be loaded. Please try again.");
+        const payload = await response.json();
+        if (payload?.schema !== "other-tour-stats-v1" || String(payload.playerId) !== id
+          || !payload.categories || typeof payload.categories !== "object") throw new Error("Invalid Other Tours data.");
+        for (const rows of Object.values(payload.categories)) {
+          if (!Array.isArray(rows) || rows.some(row => !row || typeof row.Timestamp !== "string")) throw new Error("Invalid Other Tours history.");
+          rows.sort((a, b) => a.Timestamp.localeCompare(b.Timestamp));
+        }
+        return payload;
+      })().catch(error => { otherToursDataPromises.delete(id); throw error; });
+      otherToursDataPromises.set(id, promise);
+    }
+    const payload = await otherToursDataPromises.get(id);
+    if (!current()) return;
+    otherToursPayload = payload;
+    const keys = [...buttons].map(button => button.dataset.otherTour);
+    if (!otherToursSelectionsByPlayer.has(id)) {
+      otherToursSelectionsByPlayer.set(id, getOtherToursDefaultCategory(payload.categories, keys));
+    }
+    updateOtherToursSelector();
+    renderOtherToursChart();
+    updateOtherToursExportSelection();
+  } catch (error) {
+    if (!current()) return;
+    status.dataset.error = "true";
+    status.textContent = error.message || "Could not load Other Tours.";
+    document.getElementById("otherToursRetry").hidden = false;
+  } finally {
+    if (current()) buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
+function buildOtherToursExportOptions(rows) {
+  const timestamps = [...new Set(rows.map(row => row.Timestamp))].sort();
+  const totals = new Map();
+  const positions = new Map();
+  timestamps.forEach(value => totals.set(value.slice(0, 10), (totals.get(value.slice(0, 10)) || 0) + 1));
+  return timestamps.map(value => {
+    const day = value.slice(0, 10);
+    const position = (positions.get(day) || 0) + 1;
+    positions.set(day, position);
+    return { value, label: day + (totals.get(day) > 1 ? ` · Tour ${position}` : "") };
+  }).reverse();
+}
+
+function clearOtherToursExport() {
+  const wrap = document.getElementById("otherToursStatsExportWrap");
+  wrap.style.minHeight = "";
+  wrap.innerHTML = "";
+  wrap.style.display = "none";
+  wrap.removeAttribute("aria-busy");
+  delete wrap.dataset.exportTitle;
+  delete wrap.dataset.exportSubtitle;
+  delete wrap.dataset.exportFilename;
+  document.querySelector('[data-tour-table-download="otherToursStatsExportWrap"]')?.setAttribute("disabled", "");
+  document.getElementById("otherToursExportRetry").hidden = true;
+}
+
+function updateOtherToursExportSelection() {
+  const select = document.getElementById("otherToursExportTour");
+  const key = otherToursSelectionsByPlayer.get(otherToursPayload?.playerId);
+  const rows = otherToursPayload?.categories[key] || [];
+  const options = buildOtherToursExportOptions(rows);
+  select.innerHTML = "";
+  for (const item of options) {
+    const option = document.createElement("option");
+    option.value = item.value;
+    option.textContent = item.label;
+    select.appendChild(option);
+  }
+  const saved = otherToursExportSelections.get(`${otherToursPayload?.playerId}:${key}`);
+  select.value = options.some(option => option.value === saved) ? saved : options[0]?.value || "";
+  select.disabled = !options.length;
+  renderOtherToursExport();
+}
+
+async function renderOtherToursExport() {
+  const token = ++otherToursExportLoadToken;
+  const payload = otherToursPayload;
+  const category = otherToursSelectionsByPlayer.get(payload?.playerId);
+  const date = document.getElementById("otherToursExportTour").value;
+  const status = document.getElementById("otherToursExportStatus");
+  const exportWrap = document.getElementById("otherToursStatsExportWrap");
+  const scrollLeft = exportWrap.scrollLeft || 0;
+  status.dataset.error = "false";
+  document.getElementById("otherToursStatsExportTitle").textContent = "Stats export";
+  if (!payload || !date) {
+    clearOtherToursExport();
+    document.getElementById("otherToursStatsExportDate").textContent = "";
+    status.textContent = "You have no recorded tours in this category.";
+    return;
+  }
+  // Keep the rendered table and its date together until the replacement is ready.
+  // Clearing them during the fetch causes a blank flash and can clamp page scroll.
+  const hasTable = Boolean(exportWrap.querySelector("table"));
+  const height = hasTable ? exportWrap.getBoundingClientRect().height : 0;
+  exportWrap.style.minHeight = height ? `${height}px` : "";
+  exportWrap.setAttribute("aria-busy", "true");
+  document.querySelector('[data-tour-table-download="otherToursStatsExportWrap"]')?.setAttribute("disabled", "");
+  document.getElementById("otherToursExportRetry").hidden = true;
+  otherToursExportSelections.set(`${payload.playerId}:${category}`, date);
+  const file = payload.exports?.[category]?.[date];
+  status.textContent = hasTable ? "" : "Loading full stats export…";
+  const current = () => token === otherToursExportLoadToken && otherToursPayload?.playerId === payload.playerId
+    && otherToursSelectionsByPlayer.get(payload.playerId) === category
+    && document.getElementById("otherToursExportTour").value === date
+    && activeSection === "otherTools" && activeSubSectionBySection.otherTools === OTHER_TOOLS_OTHER_TOURS_LABEL;
+  try {
+    if (!file || !new RegExp(`^exports/${category}/[a-f0-9]{20}\\.json$`).test(file)) {
+      throw new Error("The full export is not available. Please update the Other Tours data.");
+    }
+    if (!otherToursExportPromises.has(file)) {
+      const promise = (async () => {
+        const response = await fetch(dataUrl(`other_tours/${file}`));
+        if (!response.ok) throw new Error("Could not load this stats export. Please try again.");
+        const data = await response.json();
+        if (data?.schema !== "other-tour-export-v1" || data.category !== category || data.timestamp !== date
+          || !Array.isArray(data.rows) || !Array.isArray(data.columns)
+          || !data.columns.includes("Player name") || !data.columns.includes("Guess rate")
+          || data.rows.some(row => !row || typeof row["Player name"] !== "string")) {
+          throw new Error("The stats export does not match the selected tour.");
+        }
+        return data;
+      })().catch(error => { otherToursExportPromises.delete(file); throw error; });
+      otherToursExportPromises.set(file, promise);
+    }
+    const data = await otherToursExportPromises.get(file);
+    if (!current()) return;
+    const select = document.getElementById("otherToursExportTour");
+    const label = select.selectedOptions[0].textContent;
+    document.getElementById("otherToursStatsExportDate").textContent = label;
+    const wrap = document.getElementById("otherToursStatsExportWrap");
+    wrap.dataset.exportTitle = "Stats export";
+    wrap.dataset.exportSubtitle = label;
+    wrap.dataset.exportFilename = `amq-stats-export-${category}-${date.replace(/[^0-9]+/g, "-")}.png`;
+    const rows = data.rows.map(row => Object.fromEntries(data.columns.map(column => [column, row[column]])));
+    renderOriginalTourRawDataTable({wrapId: "otherToursStatsExportWrap", rows, sortable: true,
+      colorMode: document.getElementById("otherToursExportColor").value, formatValues: true, deriveSizeVsRigRate: false});
+    wrap.scrollLeft = scrollLeft;
+    wrap.style.minHeight = "";
+    wrap.removeAttribute("aria-busy");
+    status.textContent = "";
+  } catch (error) {
+    if (!current()) return;
+    clearOtherToursExport();
+    document.getElementById("otherToursStatsExportDate").textContent = "";
+    status.dataset.error = "true";
+    status.textContent = error.message || "Could not load this stats export.";
+    document.getElementById("otherToursExportRetry").hidden = false;
+  }
+}
+
 function renderSubSectionContent(sectionKey, subSection) {
   playerDatabaseViewIsActive = sectionKey === "otherTools" && subSection === OTHER_TOOLS_PLAYER_DATABASE_LABEL;
 
@@ -16029,8 +16659,10 @@ function renderSubSectionContent(sectionKey, subSection) {
     const searchSongFrequencyView = document.getElementById("otherToolsSearchSongFrequencyView");
     const playerDatabaseView = document.getElementById("otherToolsPlayerDatabaseView");
     const originalTourView = document.getElementById("otherToolsOriginalTourCalendarView");
+    const otherToursView = document.getElementById("otherToolsOtherToursView");
     const changelogView = document.getElementById("otherToolsChangelogView");
     const placeholderView = document.getElementById("otherToolsPlaceholderView");
+    otherToursView.style.display = "none";
 
     if (subSection === "Search songs") {
       searchSongsView.style.display = "block";
@@ -16076,6 +16708,18 @@ function renderSubSectionContent(sectionKey, subSection) {
       placeholderView.style.display = "none";
       ensureOriginalTourCalendarData();
       renderOriginalTourCalendarView();
+      return;
+    }
+
+    if (subSection === OTHER_TOOLS_OTHER_TOURS_LABEL) {
+      searchSongsView.style.display = "none";
+      searchSongFrequencyView.style.display = "none";
+      playerDatabaseView.style.display = "none";
+      originalTourView.style.display = "none";
+      changelogView.style.display = "none";
+      placeholderView.style.display = "none";
+      otherToursView.style.display = "block";
+      renderOtherToursView();
       return;
     }
 
@@ -18469,6 +19113,7 @@ if (overviewDataSourceWatchedBtn && overviewDataSourceUsualBtn) {
   updateOverviewDataSourceToggleUI();
   overviewDataSourceWatchedBtn.addEventListener("click", () => {
     if (isTourTypeToggleLocked) return;
+    hasManuallySelectedTourMode = true;
     if (overviewDataSourceMode === "watched") return;
     overviewDataSourceMode = "watched";
     globalThis.AMQAnalytics?.track("filter_changed", { filter: "tour_mode", value: "watched" });
@@ -18511,6 +19156,7 @@ if (overviewDataSourceWatchedBtn && overviewDataSourceUsualBtn) {
   });
   overviewDataSourceUsualBtn.addEventListener("click", () => {
     if (isTourTypeToggleLocked) return;
+    hasManuallySelectedTourMode = true;
     if (overviewDataSourceMode === "usual") return;
     overviewDataSourceMode = "usual";
     globalThis.AMQAnalytics?.track("filter_changed", { filter: "tour_mode", value: "usual" });
@@ -21611,7 +22257,7 @@ function readTourTableImageCell(cell) {
     align: style.textAlign, header: cell.tagName === 'TH' };
 }
 
-function buildTourTableImageCanvas(table, title) {
+function buildTourTableImageCanvas(table, title, subtitle = "") {
   const rows = Array.from(table.rows).map(row => Array.from(row.cells).map(readTourTableImageCell));
   if (rows.length < 2 || !rows[0].length) throw new Error('There is no table to download yet.');
   const canvas = document.createElement('canvas');
@@ -21635,7 +22281,7 @@ function buildTourTableImageCanvas(table, title) {
     return height;
   });
   const width = widths.reduce((total, value) => total + value, 0);
-  const titleHeight = 42;
+  const titleHeight = subtitle ? 64 : 42;
   const height = titleHeight + heights.reduce((total, value) => total + value, 0);
   // Keep large, full-width sheets within mobile canvas limits while producing
   // a sharp 2× image for normal tour sizes. No DOM screenshot or remote assets.
@@ -21645,10 +22291,15 @@ function buildTourTableImageCanvas(table, title) {
   ctx.scale(scale, scale);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
-  ctx.font = '600 14px Arial, sans-serif';
+  ctx.font = subtitle ? '600 16px Arial, sans-serif' : '600 14px Arial, sans-serif';
   ctx.fillStyle = '#263e55';
   ctx.textBaseline = 'middle';
-  ctx.fillText(title, padding, titleHeight / 2, Math.max(1, width - padding * 2));
+  ctx.fillText(title, padding, subtitle ? 21 : titleHeight / 2, Math.max(1, width - padding * 2));
+  if (subtitle) {
+    ctx.font = '400 12px Arial, sans-serif';
+    ctx.fillStyle = '#64748b';
+    ctx.fillText(subtitle, padding, 44, Math.max(1, width - padding * 2));
+  }
   let y = titleHeight;
   rows.forEach((row, rowIndex) => {
     let x = 0;
@@ -21697,16 +22348,17 @@ async function downloadTourTableImage(button) {
     const whatIf = wrapId === 'originalTourWhatIfTable';
     const mode = getActiveDataSourceMode() === 'usual' ? 'Usual' : 'Watched';
     const date = getOriginalTourAppliedDateLabel();
-    const title = `${whatIf ? 'What if?' : 'Stats Export'} — ${date} · ${mode}`;
+    const title = document.getElementById(wrapId)?.dataset.exportTitle || `${whatIf ? 'What if?' : 'Stats Export'} — ${date} · ${mode}`;
     // Snapshot before awaiting PNG encoding, so later sorting/input changes
     // cannot alter the table the user clicked to export.
-    const canvas = buildTourTableImageCanvas(table, title);
+    const subtitle = document.getElementById(wrapId)?.dataset.exportSubtitle || '';
+    const canvas = buildTourTableImageCanvas(table, title, subtitle);
     const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result
       ? resolve(result) : reject(new Error('Could not create the PNG. Please try again.')), 'image/png'));
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     const safeDate = String(date).replace(/[^0-9A-Za-z_-]+/g, '-').replace(/^-|-$/g, '');
-    link.download = `amq-${whatIf ? 'what-if' : 'stats-export'}-${safeDate}-${mode.toLowerCase()}.png`;
+    link.download = document.getElementById(wrapId)?.dataset.exportFilename || `amq-${whatIf ? 'what-if' : 'stats-export'}-${safeDate}-${mode.toLowerCase()}.png`;
     link.href = url;
     document.body.appendChild(link);
     link.click();
@@ -21722,21 +22374,21 @@ async function downloadTourTableImage(button) {
 }
 
 function initializeTourTableImageDownloads() {
-  const host = document.getElementById('otherToolsOriginalTourCalendarView');
-  if (!host) return;
-  const sync = () => host.querySelectorAll('[data-tour-table-download]').forEach(button => {
-    if (button.getAttribute('aria-busy') === 'true') return;
-    const wrap = document.getElementById(button.dataset.tourTableDownload);
-    button.disabled = !wrap?.querySelector('.original-tour-raw-table tbody tr');
-  });
-  // What If rebuilds its card when changing tours; delegation keeps its download
-  // control working after every recalculation without adding duplicate listeners.
-  host.addEventListener('click', event => {
-    const button = event.target.closest('[data-tour-table-download]');
-    if (button && host.contains(button) && !button.disabled) downloadTourTableImage(button);
-  });
-  new MutationObserver(sync).observe(host, { childList: true, subtree: true });
-  sync();
+  for (const id of ['otherToolsOriginalTourCalendarView', 'otherToolsOtherToursView']) {
+    const host = document.getElementById(id);
+    if (!host) continue;
+    const sync = () => host.querySelectorAll('[data-tour-table-download]').forEach(button => {
+      if (button.getAttribute('aria-busy') === 'true') return;
+      const wrap = document.getElementById(button.dataset.tourTableDownload);
+      button.disabled = !wrap?.querySelector('.original-tour-raw-table tbody tr');
+    });
+    host.addEventListener('click', event => {
+      const button = event.target.closest('[data-tour-table-download]');
+      if (button && host.contains(button) && !button.disabled) downloadTourTableImage(button);
+    });
+    new MutationObserver(sync).observe(host, { childList: true, subtree: true });
+    sync();
+  }
 }
 
 function buildTourWhatIfCard(prefix, title = "What if?") {
@@ -21891,12 +22543,14 @@ All: All repeated franchises, whether you got them right or wrong and doesn't ma
     return;
   }
   const sheetIndex = originalTourSheetRowsByTourIdCache.get(mode);
-  if (sheetIndex) {
+  if (sheetIndex && sheetIndex.has(context.tourId)) {
     renderOverviewLatestTourSongs(context, sheetIndex, renderId);
     return;
   }
   setOverviewLatestTourSongsMessage("Loading songs...");
-  ensureOriginalTourSheetRowsForMode(mode).then(index => renderOverviewLatestTourSongs(context, index, renderId));
+  ensureOriginalTourSheetRowsForMode(mode, [context.tourId]).then(index => renderOverviewLatestTourSongs(context, index, renderId)).catch(error => {
+    if (renderId === overviewLatestTourRenderId) setOverviewLatestTourSongsMessage(error.message || 'Could not load songs.');
+  });
 }
 
 function setOverviewLatestTourSongsMessage(message) {
@@ -21983,7 +22637,7 @@ function renderSingleTourWhatIf() {
   const context = { tourRows, timestamp: String(otherToolsCalendarAppliedTimestamp || ''),
     tourId: tourIds[0], mode: getActiveDataSourceMode(), isAnt: false };
   status.innerText = 'Loading song data…';
-  ensureOriginalTourSheetRowsForMode(context.mode).then(index => {
+  ensureOriginalTourSheetRowsForMode(context.mode, [context.tourId]).then(index => {
     if (isTourWhatIfCurrent(context, renderId, 'singleTour')) loadOverviewLatestTourWhatIf(context, index, renderId, 'singleTour');
   }).catch(error => {
     if (!isTourWhatIfCurrent(context, renderId, 'singleTour')) return;
@@ -22037,8 +22691,14 @@ async function loadOverviewLatestTourWhatIf(context, sheetIndex, renderId, view 
     status.innerText = 'Loading known-song history…';
     const [profile, players, shouldKnowSongs] = await Promise.all([loadOverviewLatestTourWhatIfProfile(playerId, context.mode), loadPlayersDirectory(), loadTourWhatIfShouldKnowSongs(playerId)]);
     if (!isCurrent()) return;
-    const linkedSongs = sheetIndex.get(context.tourId) || [];
     const identityNames = getCurrentOriginalTourIdentitySet();
+    const [preparedIndex, compactHistory] = await Promise.all([
+      prepareTourWhatIfSongIndex(context, sheetIndex, players),
+      loadOriginalTourKnownHistory(context.mode, playerId, players, identityNames)
+    ]);
+    if (!isCurrent()) return;
+    sheetIndex = preparedIndex;
+    const linkedSongs = sheetIndex.get(context.tourId) || [];
     const canonicalName = engine.createPlayerNameResolver(players, context.timestamp);
     const snapshot = engine.resolveTourSongSnapshot({tourId: context.tourId, rawSongs: linkedSongs, sheetIndex, tourRows: context.tourRows, timestamp: context.timestamp, canonicalName});
     const rawSongs = snapshot.songs;
@@ -22048,13 +22708,12 @@ async function loadOverviewLatestTourWhatIf(context, sheetIndex, renderId, view 
       throw new Error('This player did not participate in the selected tour.');
     }
     const historySongs = [];
-    for (const [id, rows] of sheetIndex) {
-      if (relatedTourIds.has(id)) continue;
-      for (const row of rows) {
-        const timestamp = String(row['Export Date'] || '').replace('T', ' ').replace(/Z$/, '');
-        if (timestamp && timestamp < context.timestamp.replace('T', ' ')
-          && getOriginalTourPlayerNames(row.correctGuessPlayers).some(name => identities.has(canonicalName(name, timestamp)))) historySongs.push(row);
-      }
+    const previousRows = compactHistory ?? [...sheetIndex].filter(([id]) => !relatedTourIds.has(id)).flatMap(([, rows]) => rows);
+    for (const row of previousRows) {
+      if (relatedTourIds.has(String(row.tourid || ''))) continue;
+      const timestamp = String(row['Export Date'] || '').replace('T', ' ').replace(/Z$/, '');
+      if (timestamp && timestamp < context.timestamp.replace('T', ' ')
+        && getOriginalTourPlayerNames(row.correctGuessPlayers).some(name => identities.has(canonicalName(name, timestamp)))) historySongs.push(row);
     }
     const eligibleMisses = engine.findEligibleMisses({ rawSongs, historySongs, ...profile, relearnRows: [...profile.relearnRows, ...shouldKnowSongs], identityNames, timestamp: context.timestamp, canonicalName });
     const selectionKey = `${playerId}:${context.mode}:${context.tourId}`;
@@ -22974,9 +23633,129 @@ function buildOriginalTourRowsIndexFromJson(jsonText) {
   return byTourId;
 }
 
-async function ensureOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode()) {
+async function loadOriginalTourManifest(mode) {
+  const resolvedMode = mode === 'usual' ? 'usual' : 'watched';
+  if (originalTourManifestPromises.has(resolvedMode)) return originalTourManifestPromises.get(resolvedMode);
+  const promise = (async () => {
+    const response = await fetch(dataUrl(`original_tours/${resolvedMode}/index.json`));
+    if (response.status === 404) return null; // Compatibility with data published before tour parts existed.
+    if (!response.ok) throw new Error('Could not load the tournament index. Please try again.');
+    const manifest = await response.json();
+    if (manifest?.schema !== 'original-tour-parts-v1' || manifest.mode !== resolvedMode
+      || !manifest.tours || !manifest.history || !Array.isArray(manifest.historyColumns)) {
+      throw new Error('Invalid tournament index. Please refresh the tour data.');
+    }
+    return manifest;
+  })().catch(error => {
+    originalTourManifestPromises.delete(resolvedMode);
+    throw error;
+  });
+  originalTourManifestPromises.set(resolvedMode, promise);
+  return promise;
+}
+
+async function loadOriginalTourPart(mode, file) {
+  if (!/^(?:history\/)?[a-f0-9]{20}\.json$/.test(String(file))) throw new Error('Invalid tournament data filename.');
+  const key = `${mode}:${file}`;
+  if (originalTourPartPromises.has(key)) return originalTourPartPromises.get(key);
+  const promise = (async () => {
+    const response = await fetch(dataUrl(`original_tours/${mode}/${file}`));
+    if (!response.ok) throw new Error('Could not load tournament song data. Please check that the new data files were uploaded.');
+    const payload = await response.json();
+    if (payload.mode !== mode) throw new Error('Tournament data mode does not match.');
+    return payload;
+  })().catch(error => {
+    originalTourPartPromises.delete(key);
+    throw error;
+  });
+  originalTourPartPromises.set(key, promise);
+  return promise;
+}
+
+async function ensureOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode(), tourIds = null) {
+  const resolvedMode = mode === 'usual' ? 'usual' : 'watched';
+  if (!Array.isArray(tourIds) || !tourIds.length) return loadLegacyOriginalTourSheetRowsForMode(resolvedMode);
+  const requested = [...new Set(tourIds.map(id => String(id || '').trim()).filter(Boolean))];
+  let index = originalTourSheetRowsByTourIdCache.get(resolvedMode);
+  if (index && requested.every(id => index.has(id))) return index;
+  const manifest = await loadOriginalTourManifest(resolvedMode);
+  if (!manifest) {
+    const legacy = await loadLegacyOriginalTourSheetRowsForMode(resolvedMode);
+    requested.forEach(id => { if (!legacy.has(id)) legacy.set(id, []); });
+    return legacy;
+  }
+  // Another request may have initialized this mode while the manifest loaded.
+  index = originalTourSheetRowsByTourIdCache.get(resolvedMode) || index;
+  if (!index) {
+    index = new Map();
+    originalTourSheetRowsByTourIdCache.set(resolvedMode, index);
+  }
+  await Promise.all(requested.map(async id => {
+    if (index.has(id)) return;
+    const entry = manifest.tours[id];
+    if (!entry) { index.set(id, []); return; }
+    const payload = await loadOriginalTourPart(resolvedMode, entry.file);
+    const decoded = buildOriginalTourRowsIndexFromJson(JSON.stringify(payload));
+    if (!decoded?.has(id) || decoded.get(id).length !== entry.rowCount) {
+      originalTourPartPromises.delete(`${resolvedMode}:${entry.file}`);
+      throw new Error('Incomplete tournament song file. Please refresh the tour data.');
+    }
+    index.set(id, decoded.get(id));
+  }));
+  return index;
+}
+
+async function prepareTourWhatIfSongIndex(context, existingIndex, players) {
+  const manifest = await loadOriginalTourManifest(context.mode);
+  if (!manifest) return existingIndex;
+  const canonical = globalThis.AMQLatestTourWhatIf.createPlayerNameResolver(players, context.timestamp);
+  const roster = new Set(context.tourRows.map(row => canonical(row['Player name'])));
+  const date = String(context.timestamp).slice(0, 10);
+  const ids = [context.tourId];
+  // A few revisions on the same date can be needed to repair an old sheet link.
+  // Only fetch revisions whose participants belong to this stats sheet.
+  for (const [id, entry] of Object.entries(manifest.tours)) {
+    if (String(entry.date).slice(0, 10) !== date || !Array.isArray(entry.players)) continue;
+    try {
+      const participants = new Set(entry.players.map(name => canonical(name)));
+      if (participants.size >= Math.min(8, roster.size) && [...participants].every(name => roster.has(name))) ids.push(id);
+    } catch (_) {
+      // An ambiguous alias in an unrelated export must not block this tour.
+    }
+  }
+  return ensureOriginalTourSheetRowsForMode(context.mode, ids);
+}
+
+async function loadOriginalTourKnownHistory(mode, playerId, players, identityNames) {
+  const manifest = await loadOriginalTourManifest(mode);
+  if (!manifest) return null; // Legacy installations still have the complete archive in memory.
+  const normalize = globalThis.AMQLatestTourWhatIf.normalize;
+  const player = players.find(entry => String(entry.playerId) === String(playerId));
+  const aliases = new Set([...identityNames, player?.displayName, ...(player?.altnames || [])]
+    .filter(Boolean).map(name => normalize(String(name).replace(/\s*\[[^\]]+\]\s*$/, ''))));
+  const parts = await Promise.all([...aliases].filter(name => manifest.history[name]).map(async name => {
+    const payload = await loadOriginalTourPart(mode, `history/${manifest.history[name]}`);
+    if (payload.schema !== 'original-tour-known-history-v1' || normalize(payload.name) !== name || !Array.isArray(payload.rows)) {
+      throw new Error('Invalid historical answer data. Please refresh the tour data.');
+    }
+    return payload.rows.map(values => {
+      const row = Object.fromEntries(manifest.historyColumns.map((field, i) => {
+        const value = values[i];
+        if (Array.isArray(payload.pool) && (!Number.isInteger(value) || value < 0 || value >= payload.pool.length)) {
+          throw new Error('Incomplete historical answer data. Please refresh the tour data.');
+        }
+        return [field, Array.isArray(payload.pool) ? payload.pool[value] : value];
+      }));
+      row.correctGuessPlayers = JSON.stringify([name]);
+      return row;
+    });
+  }));
+  return parts.flat();
+}
+
+async function loadLegacyOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode()) {
   const resolvedMode = mode === "usual" ? "usual" : "watched";
-  if (originalTourSheetRowsByTourIdCache.has(resolvedMode)) {
+  if (originalTourFullModes.has(resolvedMode)) {
     return originalTourSheetRowsByTourIdCache.get(resolvedMode);
   }
   if (originalTourSheetLoadPromises.has(resolvedMode)) {
@@ -22991,6 +23770,7 @@ async function ensureOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode
     const jsonIndex = buildOriginalTourRowsIndexFromJson(jsonText);
     if (jsonIndex) {
       originalTourSheetRowsByTourIdCache.set(resolvedMode, jsonIndex);
+      originalTourFullModes.add(resolvedMode);
       return jsonIndex;
     }
 
@@ -23168,16 +23948,20 @@ function renderOriginalTourSongsTable() {
 
   const activeMode = getActiveDataSourceMode();
   const cachedSheetIndex = originalTourSheetRowsByTourIdCache.get(activeMode);
-  if (!cachedSheetIndex) {
+  if (!cachedSheetIndex || !tourIds.every(id => cachedSheetIndex.has(id))) {
     meta.innerText = "Loading songs...";
     pageMeta.innerText = "Page 1/1";
     prevPageBtn.disabled = true;
     nextPageBtn.disabled = true;
     tbody.innerHTML = '<tr><td colspan="8" class="relearn-empty">Loading linked sheet rows...</td></tr>';
-    ensureOriginalTourSheetRowsForMode(activeMode).then(() => {
+    ensureOriginalTourSheetRowsForMode(activeMode, tourIds).then(() => {
       if (activeSection === "otherTools" && activeSubSectionBySection.otherTools === OTHER_TOOLS_SINGLE_TOUR_LABEL) {
         renderOriginalTourSongsTable();
       }
+    }).catch(error => {
+      if (getActiveDataSourceMode() !== activeMode || normalizeSingleTourSubpage(singleTourActiveSubpage) !== 'songs') return;
+      meta.innerText = error.message || 'Could not load songs. Please try again.';
+      tbody.innerHTML = '<tr><td colspan="8" class="relearn-empty">Could not load linked song rows.</td></tr>';
     });
     return;
   }
@@ -23267,6 +24051,7 @@ function renderOriginalTourRawDataTable(options = null) {
   const deriveRow = row => {
     if (!row || typeof row !== "object") return row;
     const nextRow = { ...row };
+    if (options?.deriveSizeVsRigRate === false) return nextRow;
     if (nextRow["size vs rig rate"] == null || nextRow["size vs rig rate"] === "") {
       const size = parseNumericCellValue(nextRow.size);
       const rigRate = parseNumericCellValue(nextRow["Rig %"]);
@@ -23288,7 +24073,7 @@ function renderOriginalTourRawDataTable(options = null) {
   if (sizeVsRigRateColumnIndex >= 0) {
     columns.splice(sizeVsRigRateColumnIndex, 1);
   }
-  if (sizeVsRigRateColumnIndex >= 0 || derivedRows.some(row => row && (row.size != null || row["Rig %"] != null))) {
+  if (options?.deriveSizeVsRigRate !== false && (sizeVsRigRateColumnIndex >= 0 || derivedRows.some(row => row && (row.size != null || row["Rig %"] != null)))) {
     columns.push("size vs rig rate");
   }
   if (!columns.length) {
@@ -31077,6 +31862,13 @@ async function loadOverviewAnimeTypeDataForUser(displayName) {
   }
 }
 
+async function prepareOverviewCardRows(rows) {
+  if (rows.every(row => row.cardVersion === 1)) return rows;
+  // Older published card files remain usable while new data is being uploaded.
+  await loadMalImageCache();
+  return hydrateSongRowsWithSongKey(rows);
+}
+
 async function loadOverviewTopSolosForUser(displayName) {
   try {
     if (!displayName) {
@@ -31096,8 +31888,6 @@ async function loadOverviewTopSolosForUser(displayName) {
       currentDisplayName = displayName;
     }
 
-    await loadMalImageCache();
-
     const solosRes = await fetchPlayerScopedResponse(currentPlayerId, "overview/top_solos.json");
     if (!solosRes) {
       cachedOverviewTopSolos = [];
@@ -31107,7 +31897,7 @@ async function loadOverviewTopSolosForUser(displayName) {
 
     const solosPayload = await solosRes.json();
     const normalizedRows = extractOverviewTopSolosRows(solosPayload);
-    cachedOverviewTopSolos = await hydrateSongRowsWithSongKey(normalizedRows);
+    cachedOverviewTopSolos = await prepareOverviewCardRows(normalizedRows);
     renderOverviewTopSolos();
   } catch (err) {
     console.error("Failed loading overview top solos data", err);
@@ -31135,8 +31925,6 @@ async function loadOverviewTopRigSongsForUser(displayName) {
       currentDisplayName = displayName;
     }
 
-    await loadMalImageCache();
-
     const rigSongsRes = await fetchPlayerScopedResponse(currentPlayerId, "overview/top_songs_by_rig.json");
     if (!rigSongsRes) {
       cachedOverviewTopRigSongs = [];
@@ -31146,7 +31934,7 @@ async function loadOverviewTopRigSongsForUser(displayName) {
 
     const rigSongsPayload = await rigSongsRes.json();
     const rigSongRows = extractOverviewTopRigSongRows(rigSongsPayload);
-    cachedOverviewTopRigSongs = await hydrateSongRowsWithSongKey(rigSongRows);
+    cachedOverviewTopRigSongs = await prepareOverviewCardRows(rigSongRows);
     renderOverviewTopRigSongs();
   } catch (err) {
     console.error("Failed loading overview top rig songs data", err);
@@ -31190,8 +31978,6 @@ async function loadOverviewTopDoublesForUser(displayName, { kind = "general" } =
       currentDisplayName = displayName;
     }
 
-    await loadMalImageCache();
-
     const fileCandidates = isGeneral
       ? ["top_doubles_general.json"]
       : isTheirRigBlocked
@@ -31216,7 +32002,7 @@ async function loadOverviewTopDoublesForUser(displayName, { kind = "general" } =
       rank: Number.isFinite(Number(row.rank)) ? Number(row.rank) : (index + 1),
       count: Number.isFinite(Number(row.soloCount)) ? Math.max(0, Number(row.soloCount)) : null
     }));
-    setRows(await hydrateSongRowsWithSongKey(rows));
+    setRows(await prepareOverviewCardRows(rows));
   } catch (err) {
     console.error("Failed loading overview top doubles data", err);
     setRows([]);
@@ -38484,6 +39270,7 @@ function normalizeMalCoverImageUrl(value) {
 }
 
 function getInsightsCoverImageUrl(song) {
+  if (song?.cardVersion === 1 || song?.coverUrl) return normalizeMalCoverImageUrl(song.coverUrl);
   const imageMap = cachedMalImageCache && typeof cachedMalImageCache === "object"
     ? cachedMalImageCache
     : {};
@@ -43896,8 +44683,6 @@ Promise.all([
     selectedSocialRivalKeys = [];
     socialRivalSearchQuery = "";
     currentPlayerId = null;
-    preloadOverviewGeneralForUser(canonicalName, { immediate: true });
-    preloadOverviewStatsSummaryForUser(canonicalName, { immediate: true });
 
     const usualMergedUserDataRaw = sourceKeys
       .flatMap(key => Array.isArray(usualDataForUser[key]) ? usualDataForUser[key] : [])
@@ -43938,10 +44723,16 @@ Promise.all([
     const sortedMergedUserData = sortRecordsByTimestamp(mergedUserData);
 
     fullUserData = sortedMergedUserData;
-    if (!fullUserData.length && !antUserData.length && (usualUserData.length || usualAntUserData.length)) {
-      // Usual-only user: default to usual data source on first load.
-      overviewDataSourceMode = "usual";
+    if (!hasManuallySelectedTourMode) {
+      // Compare the full, alias-merged and deduplicated histories, independent of date filters.
+      // Keep Watched for ties; use ANT history only when neither regular mode has records.
+      const watchedTourCount = fullUserData.length || (!usualUserData.length ? antUserData.length : 0);
+      const usualTourCount = usualUserData.length || (!fullUserData.length ? usualAntUserData.length : 0);
+      overviewDataSourceMode = usualTourCount > watchedTourCount ? "usual" : "watched";
+      updateOverviewDataSourceToggleUI();
     }
+    preloadOverviewGeneralForUser(canonicalName, { immediate: true });
+    preloadOverviewStatsSummaryForUser(canonicalName, { immediate: true });
     updateDataRangeControlState(activeSection, activeSubSectionBySection[activeSection] || "");
     refreshOverviewModeScopedCards(canonicalName);
     const performanceVisibleRecords = getVisibleUserData(getPerformanceRowsForActiveMode());

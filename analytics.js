@@ -18,7 +18,7 @@
     knowledge: ["Artist Familiarity", "Franchise Familiarity", "Tag Familiarity", "Seasonal Comparison"],
     insights: ["Relearn Tracker", "By never correct", "By Wrong Guess", "Playlists"],
     social: ["Synergy", "Rivals", "Team Contributions", "Rig / List analysis"],
-    otherTools: ["Search songs", "Search song frequency", "Player database", "Single Tour", "Changelog"]
+    otherTools: ["Search songs", "Search song frequency", "Player database", "Single Tour", "Other Tours", "Changelog"]
   };
   const searchInputs = {
     username: "dashboard_player",
