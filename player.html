@@ -21744,6 +21744,18 @@ function sortRecordsByTimestamp(records) {
   });
 }
 
+function getDefaultTourModeByRecentTours(watchedRows, usualRows) {
+  const recent = sortRecordsByTimestamp([
+    ...watchedRows.map(row => ({ Timestamp: row.Timestamp, mode: "watched" })),
+    ...usualRows.map(row => ({ Timestamp: row.Timestamp, mode: "usual" }))
+  ]).slice(-10);
+  const balance = rows => rows.reduce((total, row) => total + (row.mode === "usual" ? 1 : -1), 0);
+  let majority = balance(recent);
+  // A 5–5 tie uses the latest nine; shorter tied histories default to Watched.
+  if (recent.length === 10 && majority === 0) majority = balance(recent.slice(1));
+  return majority > 0 ? "usual" : "watched";
+}
+
 function formatDateKeyNoZeroPadding(dateObj) {
   if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return "";
   const year = dateObj.getFullYear();
@@ -23116,20 +23128,40 @@ function renderOriginalTourPlayersPanel({ targetId = "originalTourPlayers", time
     if (!showRanks) return playerName;
     const rank = Number(row && row.Rank);
     const rankText = Number.isFinite(rank) ? rank.toFixed(3) : "N/A";
-    const subLabel = Number(row?.is_substitute) === 1
-      ? (row.substitute_for ? ` [sub for ${row.substitute_for}]` : ' [sub]') : '';
-    return `${playerName}(${rankText})${subLabel}`;
+    return `${playerName} (${rankText})`;
   };
   const buildPlayerLine = teamRows => {
+    // Keep each original player and their replacements together as one roster slot.
+    const normalizeName = value => String(value || "").trim().toLowerCase();
+    const byName = new Map(teamRows.map(row => [normalizeName(row["Player name"]), row]));
+    const parentByRow = new Map();
+    teamRows.forEach(row => {
+      const parent = byName.get(normalizeName(row.substitute_for));
+      if (Number(row.is_substitute) === 1 && parent && parent !== row) parentByRow.set(row, parent);
+    });
+    const groups = new Map();
+    teamRows.forEach(row => {
+      let root = row;
+      const visited = new Set();
+      while (parentByRow.has(root) && !visited.has(root)) {
+        visited.add(root);
+        root = parentByRow.get(root);
+      }
+      if (visited.has(root)) root = row;
+      if (!groups.has(root)) groups.set(root, []);
+      groups.get(root).push(row);
+    });
+    const playerGroups = [...groups].sort(([a], [b]) => teamRows.indexOf(a) - teamRows.indexOf(b))
+      .map(([root, members]) => [root, ...members.filter(row => row !== root)]);
     const line = document.createElement("div");
     line.className = "original-tour-player-row";
     if (targetId !== "overviewLatestTourPlayers") {
-      line.innerText = teamRows.map(formatPlayerWithRank).join(" ");
+      line.innerText = playerGroups.map(group => group.map(formatPlayerWithRank).join(" / ")).join(" ");
       return line;
     }
     line.className += " latest-tour-team-roster";
     let pair;
-    teamRows.forEach((row, index) => {
+    playerGroups.forEach((group, index) => {
       if (index % 2 === 0) {
         pair = document.createElement("div");
         pair.className = "latest-tour-player-pair";
@@ -23137,17 +23169,12 @@ function renderOriginalTourPlayersPanel({ targetId = "originalTourPlayers", time
       }
       const player = document.createElement("span");
       player.className = "latest-tour-player";
-      const playerName = String(row && row["Player name"] || "Unknown");
-      player.innerText = showRanks
-        ? `${playerName} (${formatOverviewLatestTourValue(row && row.Rank, 3)})`
-        : playerName;
-      if (Number(row?.is_substitute) === 1) {
-        const sub = document.createElement('span');
-        sub.className = 'latest-tour-sub-label';
-        sub.style.cssText = 'font-size:0.85em;color:#64748b;font-weight:400';
-        sub.innerText = row.substitute_for ? ` · sub for ${row.substitute_for}` : ' · sub';
-        player.appendChild(sub);
-      }
+      player.innerText = group.map(row => {
+        const playerName = String(row && row["Player name"] || "Unknown");
+        return showRanks
+          ? `${playerName} (${formatOverviewLatestTourValue(row && row.Rank, 3)})`
+          : playerName;
+      }).join(" / ");
       pair.appendChild(player);
     });
     return line;
@@ -24304,7 +24331,7 @@ function renderOriginalTourRawDataTable(options = null) {
       const label = col === "Player name" && variant
         ? `<span class="latest-tour-what-if-row-label">${variant === "original" ? "Original" : "What if"}</span>` : "";
       const subLabel = col === "Player name" && Number(row.is_substitute) === 1
-        ? `<span class="latest-tour-what-if-row-label">${escapeHtml(row.substitute_for ? `Sub for ${row.substitute_for}` : 'Substitute')}</span>` : '';
+        ? ` <span class="latest-tour-what-if-row-label">(${escapeHtml(row.substitute_for ? `Sub for ${row.substitute_for}` : 'Substitute')})</span>` : '';
       return `<td${toCellStyle(col, rawValue, rowIndex, variant)}>${escapeHtml(value)}${label}${subLabel}</td>`;
     }).join("")}</tr>`;
   }).join("")}</tbody>`;
@@ -44700,11 +44727,11 @@ Promise.all([
 
     fullUserData = sortedMergedUserData;
     if (!hasManuallySelectedTourMode) {
-      // Compare the full, alias-merged and deduplicated histories, independent of date filters.
-      // Keep Watched for ties; use ANT history only when neither regular mode has records.
-      const watchedTourCount = fullUserData.length || (!usualUserData.length ? antUserData.length : 0);
-      const usualTourCount = usualUserData.length || (!fullUserData.length ? usualAntUserData.length : 0);
-      overviewDataSourceMode = usualTourCount > watchedTourCount ? "usual" : "watched";
+      // Use the latest 10 alias-merged, deduplicated tours, independent of date filters.
+      // Fall back to ANT only when neither regular mode has records.
+      overviewDataSourceMode = fullUserData.length || usualUserData.length
+        ? getDefaultTourModeByRecentTours(fullUserData, usualUserData)
+        : getDefaultTourModeByRecentTours(antUserData, usualAntUserData);
       updateOverviewDataSourceToggleUI();
     }
     preloadOverviewGeneralForUser(canonicalName, { immediate: true });
