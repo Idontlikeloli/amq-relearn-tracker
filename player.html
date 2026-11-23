@@ -14252,7 +14252,7 @@
 </div>
 
 <script src="analytics.js?v=20261119-other-tours"></script>
-<script src="assets/js/latest-tour-what-if.js?v=20261119-complete-snapshot"></script>
+<script src="assets/js/latest-tour-what-if.js?v=20261123-ant-what-if"></script>
 <script>
 const isLocalDataContext =
   location.protocol === "file:"
@@ -14289,17 +14289,33 @@ function getActiveDataSourceMode() {
   return overviewDataSourceMode === "usual" ? "usual" : "watched";
 }
 
+function getKnowledgeDataMode(mode = getActiveDataSourceMode(), playerId = currentPlayerId) {
+  const regularMode = mode === "usual" ? "usual" : "watched";
+  return regularMode === "watched" && includeAntStatsMode && antKnowledgeManifest?.builtAt
+    && antKnowledgeManifest.playerIds?.includes(String(playerId)) ? "watched_ant" : regularMode;
+}
+
+async function loadAntKnowledgeManifest() {
+  try {
+    const response = await fetch(dataUrl("ant_knowledge_manifest.json"));
+    if (!response.ok) return null;
+    const payload = await response.json();
+    return payload?.schemaVersion === 1 && payload.builtAt && Array.isArray(payload.playerIds) ? payload : null;
+  } catch (_) { return null; }
+}
+
 function buildPlayerModePath(playerId, relativePath, mode = getActiveDataSourceMode()) {
   const cleanPlayerId = String(playerId || "").trim();
   const cleanRelative = String(relativePath || "").replace(/^\/+/, "");
-  const resolvedMode = mode === "usual" ? "usual" : "watched";
+  const resolvedMode = getKnowledgeDataMode(mode, cleanPlayerId);
   return `players/${cleanPlayerId}/${resolvedMode}/${cleanRelative}`;
 }
 
 async function fetchPlayerScopedResponse(playerId, relativePath, mode = getActiveDataSourceMode()) {
   const modePath = buildPlayerModePath(playerId, relativePath, mode);
   const legacyPath = `players/${String(playerId || "").trim()}/${String(relativePath || "").replace(/^\/+/, "")}`;
-  const candidates = Array.from(new Set([modePath, legacyPath]));
+  const regularPath = `players/${String(playerId || "").trim()}/${mode === "usual" ? "usual" : "watched"}/${String(relativePath || "").replace(/^\/+/, "")}`;
+  const candidates = Array.from(new Set([modePath, regularPath, legacyPath]));
   for (const candidate of candidates) {
     const res = await fetch(dataUrl(candidate));
     if (res.ok) return res;
@@ -14842,6 +14858,7 @@ let overviewDataMode = "count";
 let overviewDataSourceMode = "watched";
 let hasManuallySelectedTourMode = false;
 let includeAntStatsMode = false;
+let antKnowledgeManifest = null;
 let isTourTypeToggleLocked = false;
 let overviewLanguageMode = "en";
 let selectedByEraSeasonLabels = [];
@@ -18287,7 +18304,17 @@ if (antStatsToggle) {
     if (antStatsToggle.disabled) return;
     includeAntStatsMode = !includeAntStatsMode;
     globalThis.AMQAnalytics?.track("filter_changed", { filter: "ant", value: includeAntStatsMode ? "on" : "off" });
+    cachedOverviewSearchSongsByMode.clear();
+    overviewLatestTourWhatIfProfiles.clear();
+    animeFamiliarityState.key = "";
+    animeFamiliarityCache.clear();
+    socialSynergyCacheByKey.clear();
+    socialSynergyMergedRowsCacheByKey.clear();
     refreshActiveStatsViews();
+    refreshOverviewModeScopedCards(currentDisplayName);
+    if (activeSection === "knowledge") loadKnowledgeDataForSubSection(activeSubSectionBySection.knowledge || "", currentDisplayName);
+    if (activeSection === "insights") scheduleInsightsSubSectionLoad(activeSubSectionBySection.insights || "", currentDisplayName);
+    if (activeSection === "social") scheduleSocialSubSectionRender(activeSubSectionBySection.social || "");
   });
 }
 
@@ -18949,7 +18976,8 @@ function updateOverviewDataSourceToggleUI() {
 }
 
 function isAntStatsRelevantContext(sectionKey = activeSection, subSection = activeSubSectionBySection[activeSection] || "") {
-  if (sectionKey === "performance") return true;
+  if (["performance", "knowledge", "insights"].includes(sectionKey)) return true;
+  if (sectionKey === "social" && subSection === "Synergy") return true;
   if (sectionKey !== "overview") return false;
   return overviewActiveView !== "weekly" && overviewActiveView !== "siteGuide";
 }
@@ -18971,14 +18999,16 @@ function updateAntStatsToggleUI() {
   syncOverviewTrendModeAvailability();
   if (!antStatsToggle) return;
   const canShow = isAntStatsRelevantContext();
-  const canToggle = canShow && hasAntStatsForCurrentUser();
+  const hasKnowledge = getActiveDataSourceMode() === "watched"
+    && antKnowledgeManifest?.playerIds?.includes(String(currentPlayerId));
+  const canToggle = canShow && (hasAntStatsForCurrentUser() || hasKnowledge);
   antStatsToggle.classList.toggle("visible", canShow);
   antStatsToggle.classList.toggle("active", canToggle && includeAntStatsMode);
   antStatsToggle.disabled = !canToggle;
   antStatsToggle.setAttribute("aria-pressed", canToggle && includeAntStatsMode ? "true" : "false");
   const modeLabel = overviewDataSourceMode === "usual" ? "usual" : "watched";
   antStatsToggle.title = canToggle
-    ? `${includeAntStatsMode ? "Exclude" : "Include"} Ant ${modeLabel} stats`
+    ? `${includeAntStatsMode ? "Exclude" : "Include"} Ant ${modeLabel} stats${modeLabel === "watched" ? " and song data" : ""}`
     : (canShow ? `No Ant ${modeLabel} stats for this player` : "Ant stats are available in Overview/Performance");
   antStatsToggle.setAttribute("aria-label", antStatsToggle.title);
   if (antStatsSeparatorBefore) antStatsSeparatorBefore.hidden = !canShow;
@@ -19769,7 +19799,7 @@ async function loadAnimeFamiliarityForUser(displayName) {
   const mode = getActiveDataSourceMode();
   const playerId = String(currentPlayerId || "");
   if (!playerId) return;
-  const key = `${playerId}:${mode}`;
+  const key = `${playerId}:${getKnowledgeDataMode(mode, playerId)}`;
   if (animeFamiliarityState.key === key && ["loading", "ready"].includes(animeFamiliarityState.status)) {
     renderAnimeFamiliarityView();
     return;
@@ -21928,8 +21958,9 @@ function getOverviewLatestTourContext() {
   ));
   if (!tourRows.length) tourRows.push(row);
   const explicitTourId = String(row.tourid || row["Tour ID"] || row["tour id"] || "").trim();
-  const tourId = isAnt ? "" : explicitTourId || deriveOriginalTourIdFromTimestamp(timestamp, mode);
-  return { row, mode, timestamp, isAnt, tourRows, tourId };
+  const tourId = isAnt ? (mode === "watched" ? antKnowledgeManifest?.tourIdsByTimestamp?.[timestamp] || "" : "")
+    : explicitTourId || deriveOriginalTourIdFromTimestamp(timestamp, mode);
+  return { row, mode, timestamp, isAnt, tourRows, tourId, songMode: isAnt ? "ant_watched" : mode };
 }
 
 function formatOverviewLatestTourValue(value, decimals = 0, suffix = "") {
@@ -22518,25 +22549,25 @@ All: All repeated franchises, whether you got them right or wrong and doesn't ma
       if (renderId !== overviewLatestTourRenderId || overviewLatestTourRepeatFilterMode === filterMode) return;
       overviewLatestTourRepeatFilterMode = filterMode;
       updateOverviewLatestTourRepeatFilterUI();
-      const index = originalTourSheetRowsByTourIdCache.get(mode);
-      if (index && !isAnt && context.tourId) renderOverviewLatestTourRepeats(context, getOriginalTourSongRowsFromSheetIndex(index, [context.tourId]), renderId);
+      const index = originalTourSheetRowsByTourIdCache.get(context.songMode || mode);
+      if (index && context.tourId) renderOverviewLatestTourRepeats(context, getOriginalTourSongRowsFromSheetIndex(index, [context.tourId]), renderId);
     });
   });
   bindInfoHoverTooltipPlacement(overviewLatestTourView);
   renderOverviewLatestTourComparisonChart(context, baselineRows);
   renderOriginalTourPlayersPanel({ targetId: "overviewLatestTourPlayers", timestamp, tourRows, showRanks: true });
   syncOverviewLatestTourPlayersScroll();
-  if (isAnt || !context.tourId) {
+  if (!context.tourId) {
     setOverviewLatestTourSongsMessage("Song data is not available for this tour.");
     return;
   }
-  const sheetIndex = originalTourSheetRowsByTourIdCache.get(mode);
+  const sheetIndex = originalTourSheetRowsByTourIdCache.get(context.songMode || mode);
   if (sheetIndex && sheetIndex.has(context.tourId)) {
     renderOverviewLatestTourSongs(context, sheetIndex, renderId);
     return;
   }
   setOverviewLatestTourSongsMessage("Loading songs...");
-  ensureOriginalTourSheetRowsForMode(mode, [context.tourId]).then(index => renderOverviewLatestTourSongs(context, index, renderId)).catch(error => {
+  ensureOriginalTourSheetRowsForMode(context.songMode || mode, [context.tourId]).then(index => renderOverviewLatestTourSongs(context, index, renderId)).catch(error => {
     if (renderId === overviewLatestTourRenderId) setOverviewLatestTourSongsMessage(error.message || 'Could not load songs.');
   });
 }
@@ -22636,7 +22667,7 @@ function renderSingleTourWhatIf() {
 }
 
 async function loadOverviewLatestTourWhatIfProfile(playerId, mode) {
-  const key = `${playerId}:${mode}`;
+  const key = `${playerId}:${getKnowledgeDataMode(mode, playerId)}`;
   if (overviewLatestTourWhatIfProfiles.has(key)) return overviewLatestTourWhatIfProfiles.get(key);
   const promise = (async () => {
     const read = async relative => {
@@ -22674,7 +22705,10 @@ async function loadOverviewLatestTourWhatIf(context, sheetIndex, renderId, view 
     if (!engine || typeof engine.findEligibleRigMisses !== 'function' || typeof engine.resolveTourSongSnapshot !== 'function') {
       throw new Error('What if could not load the latest update. Please reload this page.');
     }
-    if (context.isAnt) throw new Error('Song-level results are not available for ANT What if analysis.');
+    if (context.isAnt && !antKnowledgeManifest?.whatIfTourIds?.includes(context.tourId)) {
+      throw new Error(antKnowledgeManifest?.whatIfUnavailable?.[context.tourId]
+        || 'ANT What if needs verified Elo and complete song data. Please refresh the tour data.');
+    }
     if (context.timestamp.replace('T', ' ').slice(0, 19) < engine.cutoff) throw new Error('What if supports tours from February 16, 2026 onwards.');
     status.innerText = 'Loading known-song history…';
     const [profile, players, shouldKnowSongs] = await Promise.all([loadOverviewLatestTourWhatIfProfile(playerId, context.mode), loadPlayersDirectory(), loadTourWhatIfShouldKnowSongs(playerId)]);
@@ -22682,7 +22716,11 @@ async function loadOverviewLatestTourWhatIf(context, sheetIndex, renderId, view 
     const identityNames = getCurrentOriginalTourIdentitySet();
     const [preparedIndex, compactHistory] = await Promise.all([
       prepareTourWhatIfSongIndex(context, sheetIndex, players),
-      loadOriginalTourKnownHistory(context.mode, playerId, players, identityNames)
+      context.isAnt
+        ? Promise.all([loadOriginalTourKnownHistory(context.mode, playerId, players, identityNames),
+            loadOriginalTourKnownHistory(context.songMode, playerId, players, identityNames)])
+            .then(parts => parts.flatMap(rows => rows || []))
+        : loadOriginalTourKnownHistory(context.mode, playerId, players, identityNames)
     ]);
     if (!isCurrent()) return;
     sheetIndex = preparedIndex;
@@ -22704,7 +22742,7 @@ async function loadOverviewLatestTourWhatIf(context, sheetIndex, renderId, view 
         && getOriginalTourPlayerNames(row.correctGuessPlayers).some(name => identities.has(canonicalName(name, timestamp)))) historySongs.push(row);
     }
     const eligibleMisses = engine.findEligibleMisses({ rawSongs, historySongs, ...profile, relearnRows: [...profile.relearnRows, ...shouldKnowSongs], identityNames, timestamp: context.timestamp, canonicalName });
-    const selectionKey = `${playerId}:${context.mode}:${context.tourId}`;
+    const selectionKey = `${playerId}:${context.songMode || context.mode}:${context.tourId}`;
     const rigMisses = engine.findEligibleRigMisses({rawSongs, eligibleMisses, identityNames, canonicalName});
     const displayRows = await hydrateSongRowsWithSongKey([...eligibleMisses, ...rigMisses].map(song => ({ ...song,
       animeName: song['English Title'] || song['Romaji Title'], animeRomaji: song['Romaji Title'],
@@ -23637,7 +23675,7 @@ function buildOriginalTourRowsIndexFromJson(jsonText) {
 }
 
 async function loadOriginalTourManifest(mode) {
-  const resolvedMode = mode === 'usual' ? 'usual' : 'watched';
+  const resolvedMode = mode === "ant_watched" ? "ant_watched" : mode === "usual" ? "usual" : "watched";
   if (originalTourManifestPromises.has(resolvedMode)) return originalTourManifestPromises.get(resolvedMode);
   const promise = (async () => {
     const response = await fetch(dataUrl(`original_tours/${resolvedMode}/index.json`));
@@ -23676,7 +23714,7 @@ async function loadOriginalTourPart(mode, file) {
 }
 
 async function ensureOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode(), tourIds = null) {
-  const resolvedMode = mode === 'usual' ? 'usual' : 'watched';
+  const resolvedMode = mode === "ant_watched" ? "ant_watched" : mode === "usual" ? "usual" : "watched";
   if (!Array.isArray(tourIds) || !tourIds.length) return loadLegacyOriginalTourSheetRowsForMode(resolvedMode);
   const requested = [...new Set(tourIds.map(id => String(id || '').trim()).filter(Boolean))];
   let index = originalTourSheetRowsByTourIdCache.get(resolvedMode);
@@ -23709,7 +23747,8 @@ async function ensureOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode
 }
 
 async function prepareTourWhatIfSongIndex(context, existingIndex, players) {
-  const manifest = await loadOriginalTourManifest(context.mode);
+  const songMode = context.songMode || context.mode;
+  const manifest = await loadOriginalTourManifest(songMode);
   if (!manifest) return existingIndex;
   const canonical = globalThis.AMQLatestTourWhatIf.createPlayerNameResolver(players, context.timestamp);
   const roster = new Set(context.tourRows.map(row => canonical(row['Player name'])));
@@ -23726,7 +23765,7 @@ async function prepareTourWhatIfSongIndex(context, existingIndex, players) {
       // An ambiguous alias in an unrelated export must not block this tour.
     }
   }
-  return ensureOriginalTourSheetRowsForMode(context.mode, ids);
+  return ensureOriginalTourSheetRowsForMode(songMode, ids);
 }
 
 async function loadOriginalTourKnownHistory(mode, playerId, players, identityNames) {
@@ -23757,7 +23796,7 @@ async function loadOriginalTourKnownHistory(mode, playerId, players, identityNam
 }
 
 async function loadLegacyOriginalTourSheetRowsForMode(mode = getActiveDataSourceMode()) {
-  const resolvedMode = mode === "usual" ? "usual" : "watched";
+  const resolvedMode = mode === "ant_watched" ? "ant_watched" : mode === "usual" ? "usual" : "watched";
   if (originalTourFullModes.has(resolvedMode)) {
     return originalTourSheetRowsByTourIdCache.get(resolvedMode);
   }
@@ -23766,7 +23805,7 @@ async function loadLegacyOriginalTourSheetRowsForMode(mode = getActiveDataSource
   }
 
   const promise = (async () => {
-    const jsonFileName = resolvedMode === "usual"
+    const jsonFileName = resolvedMode === "ant_watched" ? "original_tour_songs_ant_watched.json" : resolvedMode === "usual"
       ? "original_tour_songs_usual.json"
       : "original_tour_songs_watched.json";
     const jsonText = await fetchOriginalTourDataText(jsonFileName);
@@ -26729,7 +26768,7 @@ async function loadSocialSynergyData(playerId, modeOverride = null) {
   const targetPlayerId = String(playerId || "").trim();
   if (!targetPlayerId) return null;
   const activeMode = modeOverride === "usual" ? "usual" : (modeOverride === "watched" ? "watched" : getActiveDataSourceMode());
-  const cacheKey = `${targetPlayerId}:${activeMode}`;
+  const cacheKey = `${targetPlayerId}:${getKnowledgeDataMode(activeMode, targetPlayerId)}`;
 
   if (socialSynergyCacheByKey.has(cacheKey)) {
     return socialSynergyCacheByKey.get(cacheKey);
@@ -26792,7 +26831,7 @@ async function loadSocialSynergyData(playerId, modeOverride = null) {
 function getSocialSynergyMergedRowsFromCache(playerId, modeOverride, synergyPayload) {
   const targetPlayerId = String(playerId || "").trim();
   const activeMode = modeOverride === "usual" ? "usual" : (modeOverride === "watched" ? "watched" : getActiveDataSourceMode());
-  const cacheKey = `${targetPlayerId}:${activeMode}`;
+  const cacheKey = `${targetPlayerId}:${getKnowledgeDataMode(activeMode, targetPlayerId)}`;
   if (targetPlayerId && socialSynergyMergedRowsCacheByKey.has(cacheKey)) {
     return socialSynergyMergedRowsCacheByKey.get(cacheKey);
   }
@@ -38136,7 +38175,7 @@ async function loadSearchSongsDataForUser(displayName) {
   const commitRows = rows => {
     if (!isCurrentRequest()) return;
     cachedSearchSongs = rows;
-    cachedOverviewSearchSongsByMode.set(`${playerId}:${activeMode}`, rows);
+    cachedOverviewSearchSongsByMode.set(`${playerId}:${getKnowledgeDataMode(activeMode, playerId)}`, rows);
     searchSongsPageIndex = 0;
     renderInsightsSearchSongs();
     if (activeSection === "insights" && activeSubSectionBySection.insights === "Playlists") {
@@ -39245,7 +39284,7 @@ function renderRigAnalysisView() {
 }
 
 function computeOverviewSongsSeenAndGotten() {
-  const modeKey = `${String(currentPlayerId || "")}:${getActiveDataSourceMode()}`;
+  const modeKey = `${String(currentPlayerId || "")}:${getKnowledgeDataMode()}`;
   const songs = cachedOverviewSearchSongsByMode.get(modeKey) || [];
   return songs.reduce((acc, song) => {
     const pattern = String(song && song.pattern ? song.pattern : "");
@@ -44513,9 +44552,11 @@ Promise.all([
   loadLastWeekStatsData("usual").catch(err => {
     console.warn("Last-week usual stats load failed", err);
     return {};
-  })
+  }),
+  loadAntKnowledgeManifest()
 ])
-  .then(async ([watchedStatsResult, usualStatsResult, antStatsPayload, usualAntStatsPayload, weeklyWatchedPayload, weeklyUsualPayload, lastWeekWatchedPayload, lastWeekUsualPayload]) => {
+  .then(async ([watchedStatsResult, usualStatsResult, antStatsPayload, usualAntStatsPayload, weeklyWatchedPayload, weeklyUsualPayload, lastWeekWatchedPayload, lastWeekUsualPayload, antManifest]) => {
+    antKnowledgeManifest = antManifest;
     const data = watchedStatsResult && typeof watchedStatsResult === "object" ? (watchedStatsResult.data || {}) : {};
     const usualData = usualStatsResult && typeof usualStatsResult === "object" ? (usualStatsResult.data || {}) : {};
     const antData = normalizeStatsMapFromPayload(antStatsPayload);
