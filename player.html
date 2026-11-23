@@ -23121,7 +23121,9 @@ function syncOverviewLatestTourPlayersScroll(chart = overviewLatestTourCompariso
     const listHeight = Math.max(0, (chart.chartArea.bottom - chart.chartArea.top) * scale - 14);
     const visibleTeams = teams.slice(0, 4);
     const teamHeight = visibleTeams.reduce((sum, team) => sum + team.getBoundingClientRect().height, 0);
-    const gap = Math.max(20, (listHeight - teamHeight) / Math.max(1, visibleTeams.length - 1));
+    // Keep four-team spacing even when a smaller tour leaves empty roster slots.
+    const fourTeamHeight = teamHeight * 4 / visibleTeams.length;
+    const gap = Math.max(20, (listHeight - fourTeamHeight) / 3);
     scroll.style.marginTop = `${Math.max(0, plotTop - scrollRect.top)}px`;
     scroll.style.height = `${listHeight}px`;
     scroll.style.maxHeight = `${listHeight}px`;
