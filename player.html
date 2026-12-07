@@ -3358,6 +3358,50 @@
       line-height: 1.5;
     }
 
+    #rigListYearComparison { grid-column: 1 / -1; margin-top: 36px; padding-top: 28px; border-top: 1px solid #dce5ee; min-width: 0; }
+    #rigListYearComparison.is-empty .rig-list-year-toolbar,
+    #rigListYearComparison.is-empty .rig-list-year-charts { display: none; }
+    #rigListYearComparison h3 { margin: 0 0 24px; font-size: 22px; color: #2f4153; text-align: center; }
+    #rigListYearComparison h4 { margin: 0 0 6px; font-size: 18px; color: #334155; text-align: center; }
+    .rig-list-year-charts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px; }
+    .rig-list-year-charts.is-top-down { grid-template-columns: minmax(0,1fr); }
+    .rig-list-year-charts section { min-width: 0; }
+    .rig-list-year-charts p { margin: 0 0 14px; font-size: 13px; color: #64748b; text-align: center; }
+    .rig-list-year-chart { position: relative; height: 300px; min-width: 0; }
+    @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+      .rig-list-year-chart canvas { cursor: crosshair; }
+    }
+    .rig-list-year-status a { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+    .rig-list-year-status { color: #64748b; font-size: 12px; line-height: 1.6; margin: 18px 0 0; text-align: center; }
+    .rig-list-year-toolbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: -8px 0 24px; }
+    .rig-list-year-mode-control, .rig-list-year-zoom { display: flex; align-items: center; justify-content: center; gap: 8px; color: #64748b; font-size: 14px; }
+    .rig-list-year-mode { display: inline-flex; padding: 3px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
+    .rig-list-year-mode button { border: 0; border-radius: 7px; background: transparent; padding: 8px 14px; color: #52657b; font: inherit; font-weight: 600; cursor: pointer; }
+    .rig-list-year-mode button[aria-pressed="true"] { background: #e5effa; color: #234e73; }
+    .rig-list-year-mode button:hover { background: #eff4f9; }
+    .rig-list-year-mode button[aria-pressed="true"]:hover { background: #e5effa; }
+    .rig-list-year-zoom { flex-wrap: wrap; }
+    .rig-list-year-zoom .rig-list-year-mobile-zoom { display: none; }
+    .rig-list-year-zoom button { min-width: 36px; height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334e68; font: inherit; cursor: pointer; padding: 0 10px; }
+    .rig-list-year-zoom button:hover:not(:disabled) { background: #edf3fa; }
+    .rig-list-year-zoom button:disabled { opacity: .4; cursor: default; }
+    #rigCombinedYearPanel { grid-column: 1 / -1; }
+    .rig-list-year-charts section[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .rig-list-year-toolbar { align-items: center; }
+      .rig-list-year-zoom { gap: 6px; }
+      .rig-list-year-zoom .rig-list-year-mobile-zoom { display: inline-flex; align-items: center; justify-content: center; }
+      .rig-list-year-zoom button { min-width: 44px; height: 44px; }
+      .rig-list-year-mode-control { flex-wrap: wrap; }
+      .rig-list-year-mode button { padding: 8px 10px; font-size: 13px; }
+    }
+
+    @media (max-width: 760px) {
+      .rig-list-year-charts { grid-template-columns: minmax(0,1fr); gap: 28px; }
+      .rig-list-year-chart { height: 280px; }
+      #rigListYearComparison h3 { font-size: 20px; }
+    }
+
     #overviewLatestTourView .latest-tour-info-players {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -6892,6 +6936,15 @@
       cursor: pointer !important;
     }
 
+    #relearnAudioDockVolumeSlider { touch-action: none; }
+    #relearnAudioDockMuteBtn { padding: 4px 6px; border: 1px solid #64748b; border-radius: 5px; background: transparent; color: #e2e8f0; font-size: 10px; cursor: pointer; }
+    #relearnAudioDockVolumeNotice { color: #e2e8f0; font-size: 10px; text-align: center; line-height: 1.3; }
+    @media (hover: none), (pointer: coarse) {
+      #relearnAudioDockVolumePopover { width: 64px !important; left: auto !important; right: 0 !important; transform: translateY(6px) !important; }
+      #relearnAudioDockVolumePopover.is-open { transform: translateY(0) !important; }
+      #relearnAudioDockVolumeSlider { width: 28px !important; }
+    }
+
     #relearnAudioDockVolumePercent {
       font-size: 10px !important;
       color: #e2e8f0 !important;
@@ -7421,6 +7474,33 @@
       position: relative !important;
     }
 
+    .social-page-header { display: contents; }
+    .social-page-header > .rig-analysis-summary-control { display: none; }
+    #socialSection[data-social-subsection="Rig / List analysis"] .social-page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; padding-block: var(--rig-header-spacing, 16px); margin-bottom: 28px; }
+    #socialSection[data-social-subsection="Rig / List analysis"] .social-page-header > .page-title { margin: 0 !important; }
+    @media (min-width: 761px) {
+      #socialSection[data-social-subsection="Rig / List analysis"] #rigListYearComparison { margin-top: 48px; }
+    }
+    #socialSection[data-social-subsection="Rig / List analysis"] .social-page-header > .rig-analysis-summary-control { display: flex; max-width: 100%; margin: 0; }
+    .rig-analysis-summary-control { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; color: #64748b; font-size: 14px; }
+    .rig-summary-dropdown { position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; width: max-content; }
+    .rig-summary-dropdown summary { display: flex; align-items: center; justify-content: flex-start; gap: 14px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #334155; cursor: pointer; list-style: none; white-space: nowrap; box-sizing: border-box; }
+    .rig-summary-dropdown summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .rig-summary-dropdown summary::-webkit-details-marker { display: none; }
+    .rig-summary-dropdown summary::after { content: ""; flex: 0 0 6px; height: 6px; border-right: 2px solid #64748b; border-bottom: 2px solid #64748b; transform: translateY(-2px) rotate(45deg); }
+    .rig-summary-dropdown[open] summary { border-color: #94b3d1; background: #eef5fc; }
+    .rig-summary-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 100%; box-sizing: border-box; padding: 5px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px rgba(51,65,85,.13); }
+    .rig-summary-menu button { display: block; width: 100%; box-sizing: border-box; border: 0; border-radius: 6px; padding: 10px; background: transparent; color: #334155; font: inherit; text-align: left; cursor: pointer; }
+    .rig-summary-menu button[aria-checked="true"] { background: #e8f2fc; color: #24496c; }
+    .rig-summary-menu button:hover { background: #f1f5f9; }
+    .rig-summary-dropdown :is(summary,button):focus-visible { outline: 2px solid #7ba4ca; outline-offset: 2px; }
+    @media (max-width: 760px) {
+      #socialSection[data-social-subsection="Rig / List analysis"] .social-page-header { padding-block: 16px 24px; margin-bottom: 28px; }
+      .rig-analysis-summary-control { justify-content: flex-start; }
+      .rig-analysis-summary-control .rig-summary-dropdown { width: max-content; font-size: 13px; }
+      .rig-summary-dropdown summary, .rig-summary-menu button { min-height: 44px; box-sizing: border-box; }
+    }
+
     #rigAnalysisEmpty {
       margin-bottom: 20px;
       padding: 12px 16px;
@@ -7537,12 +7617,12 @@
     #otherToolsSection .rig-analysis-year-marker.mean::before ,
     #socialSection .rig-analysis-year-marker.mean::before {
       background: var(--rig-year-mean-color) !important;
-      height: 40px !important;
+      height: 12px !important;
     }
 
     #otherToolsSection .rig-analysis-year-marker.mean ,
     #socialSection .rig-analysis-year-marker.mean {
-      z-index: 0 !important;
+      z-index: 2 !important;
     }
 
     #otherToolsSection .rig-analysis-year-marker.median ,
@@ -7577,7 +7657,7 @@
     #socialSection .rig-analysis-year-marker.mean .rig-analysis-year-tag {
       color: #0f172a !important;
       background: var(--rig-year-mean-color) !important;
-      filter: brightness(0.86) !important;
+      filter: none !important;
       transform: none !important;
     }
 
@@ -7843,7 +7923,7 @@
       display: none;
       flex-direction: column !important;
       align-items: center !important;
-      gap: 4px !important;
+      gap: 0 !important;
       pointer-events: none !important;
       z-index: 2 !important;
     }
@@ -9986,7 +10066,7 @@
       margin-bottom: 10px !important;
     }
 
-    #socialSection[data-social-subsection="Synergy"] > .page-title {
+    #socialSection[data-social-subsection="Synergy"] .social-page-header > .page-title {
       font-size: 28px !important;
       line-height: 1.3 !important;
       margin-bottom: 20px !important;
@@ -11593,7 +11673,15 @@
       body.unified-nav-mode .container :is(button, summary, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) { touch-action: manipulation; }
     }
 
+    .rig-mobile-connectors { display: none; }
     @media (max-width: 600px) {
+      #otherToolsRigAnalysisView .rig-mobile-connectors {
+        display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+        overflow: visible; pointer-events: none; z-index: 1;
+      }
+      #otherToolsRigAnalysisView :is(.rig-analysis-year-marker, .rig-analysis-difficulty-marker)[data-routed="true"]::before {
+        opacity: 0;
+      }
       /* Keep gauge positions exact; fit their text into separate lanes on phones. */
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-bar, .rig-analysis-difficulty-bar) {
         width: 100% !important;
@@ -11617,7 +11705,7 @@
         transform: translateX(calc(-100% + var(--rig-mobile-label-shift, 0px))) !important;
       }
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label)::after {
-        top: calc(12px + var(--rig-mobile-label-offset, 0px)) !important;
+        top: 12px !important;
         transform: translateX(calc(-50% - var(--rig-mobile-label-shift, 0px))) !important;
       }
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label).start::after {
@@ -11627,19 +11715,19 @@
         transform: translateX(calc(-100% - var(--rig-mobile-label-shift, 0px))) !important;
       }
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label)::before {
-        content: "";
-        position: absolute;
-        left: calc(50% - var(--rig-mobile-label-shift, 0px));
-        top: 12px;
-        width: 1px;
-        height: var(--rig-mobile-label-offset, 0px);
-        background: #c3cfdd;
+        content: none !important;
       }
-      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label).start::before {
-        left: calc(0px - var(--rig-mobile-label-shift, 0px));
+      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label)[data-below="true"] {
+        top: calc(30px + var(--rig-mobile-label-offset, 0px)) !important;
       }
-      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label).end::before {
-        left: calc(100% - var(--rig-mobile-label-shift, 0px));
+      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-percentile-label, .rig-analysis-difficulty-percentile-label)[data-below="true"]::after {
+        top: -10px !important;
+        border-top: 0 !important;
+        border-bottom: 6px solid #64748b !important;
+      }
+      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-marker, .rig-analysis-difficulty-marker)::before {
+        height: var(--rig-mobile-stem-height, 12px) !important;
+        flex-shrink: 0 !important;
       }
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-marker, .rig-analysis-difficulty-marker) {
         width: max-content !important;
@@ -11654,9 +11742,6 @@
         font-size: 11px !important;
         line-height: 1.35 !important;
         transform: translateX(var(--rig-mobile-tag-shift, 0px)) !important;
-      }
-      :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView .rig-analysis-year-marker.mean::before {
-        height: var(--rig-mobile-mean-stem, 40px) !important;
       }
       :is(#socialSection, #otherToolsSection) #otherToolsRigAnalysisView :is(.rig-analysis-year-legend, .rig-analysis-difficulty-legend) {
         gap: 7px 10px !important;
@@ -13570,7 +13655,27 @@
 
   <!-- SOCIAL -->
   <div id="socialSection" style="display:none;">
-    <h1 class="page-title">Synergy</h1>
+    <div class="social-page-header">
+      <h1 class="page-title">Synergy</h1>
+      <div class="rig-analysis-summary-control">
+        <span id="rigAnalysisSummaryLabel">Metrics</span>
+        <select id="rigAnalysisSummaryMode" hidden aria-hidden="true" tabindex="-1">
+          <option value="median_mean">Median year, Mean difficulty (recommended)</option>
+          <option value="mean_mean">Mean year, Mean difficulty</option>
+          <option value="median_median">Median year, Median difficulty</option>
+          <option value="mean_median">Mean year, Median difficulty</option>
+        </select>
+        <details id="rigAnalysisSummaryDropdown" class="rig-summary-dropdown">
+          <summary id="rigAnalysisSummaryTrigger" aria-labelledby="rigAnalysisSummaryLabel rigAnalysisSummaryValue" aria-haspopup="menu" aria-controls="rigAnalysisSummaryMenu"><span id="rigAnalysisSummaryValue">Median year, Mean difficulty (recommended)</span></summary>
+          <div id="rigAnalysisSummaryMenu" class="rig-summary-menu" role="menu" aria-labelledby="rigAnalysisSummaryLabel">
+            <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-summary-mode="median_mean">Median year, Mean difficulty (recommended)</button>
+            <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-summary-mode="mean_mean">Mean year, Mean difficulty</button>
+            <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-summary-mode="median_median">Median year, Median difficulty</button>
+            <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-summary-mode="mean_median">Mean year, Median difficulty</button>
+          </div>
+        </details>
+      </div>
+    </div>
     <div id="socialSynergyView" class="chart-card" style="display:none;">
       <div style="display:none;">
         <div id="socialSynergyList" class="social-synergy-list"></div>
@@ -13737,7 +13842,7 @@
     <div id="otherToolsRigAnalysisView" class="chart-card" style="display:none;">
       <div id="rigAnalysisEmpty" role="status" aria-live="polite" style="display:none;"></div>
       <section class="rig-analysis-year-section">
-        <div class="rig-analysis-year-title">Average Year</div>
+        <div id="rigAnalysisYearTitle" class="rig-analysis-year-title">Average Year</div>
         <div id="rigAnalysisYearValue" class="rig-analysis-year-value">—</div>
         <div class="rig-analysis-year-bar">
           <div class="rig-analysis-year-ends" aria-hidden="true">
@@ -13759,7 +13864,7 @@
       </section>
       <div id="rigAnalysisWrap" class="rig-analysis-wrap">
         <section class="rig-analysis-section rig-analysis-section-difficulty">
-          <div class="rig-analysis-section-title">Average Difficulty</div>
+          <div id="rigAnalysisDifficultyTitle" class="rig-analysis-section-title">Average Difficulty</div>
           <div id="rigAnalysisDifficultyValue" class="rig-analysis-section-value">—</div>
           <div class="rig-analysis-difficulty-bar">
             <div class="rig-analysis-difficulty-ends" aria-hidden="true">
@@ -13776,17 +13881,25 @@
           <div id="rigAnalysisDifficultyLegend" class="rig-analysis-difficulty-legend"></div>
           <div id="rigAnalysisDifficultySub" class="rig-analysis-section-sub">No data</div>
         </section>
-        <section class="rig-analysis-section rig-analysis-section-rigavg">
-          <div class="rig-analysis-section-title">Average Rig</div>
-          <div id="rigAnalysisAvgRigValue" class="rig-analysis-section-value">—</div>
-          <div id="rigAnalysisAvgRigSub" class="rig-analysis-section-sub">No data</div>
-        </section>
-        <section class="rig-analysis-section rig-analysis-section-rigpct">
-          <div class="rig-analysis-section-title">Average Rig %</div>
-          <div id="rigAnalysisAvgRigPctValue" class="rig-analysis-section-value">—</div>
-          <div id="rigAnalysisAvgRigPctSub" class="rig-analysis-section-sub">No data</div>
-        </section>
       </div>
+      <section id="rigListYearComparison" class="rig-list-year-comparison is-empty" aria-labelledby="rigListYearTitle">
+        <h3 id="rigListYearTitle">Tour spawn vs list <span class="info-hover-wrap"><button class="info-hover-btn" type="button" aria-label="About the tour spawn vs list comparison" aria-describedby="rigListYearHelp">?</button><span id="rigListYearHelp" class="info-hover-tooltip" role="tooltip">Compares your completed list to what spawned in tours. Tour spawns count how many anime appearances show up in tours. For tour spawns, each song is counted as 1 appearance; repeated/different songs from the same anime count as multiple appearances.</span></span></h3>
+        <div class="rig-list-year-toolbar">
+          <div class="rig-list-year-mode-control"><span>Mode</span><div class="rig-list-year-mode" role="group" aria-label="Year distribution display mode"><button id="rigListYearSeparate" type="button" aria-pressed="true">Side by side</button><button id="rigListYearCombined" type="button" aria-pressed="false">Combined</button><button id="rigListYearTopDown" type="button" aria-pressed="false">Top-down</button></div></div>
+          <div class="rig-list-year-zoom" role="group" aria-label="Release-year axis zoom">
+            <button id="rigListYearZoomOut" class="rig-list-year-mobile-zoom" type="button" aria-label="Zoom out on release years" disabled>−</button><button id="rigListYearZoomIn" class="rig-list-year-mobile-zoom" type="button" aria-label="Zoom in on release years" disabled>+</button>
+            <button id="rigListYearPanLeft" class="rig-list-year-mobile-zoom" type="button" aria-label="Show earlier release years" disabled>←</button><button id="rigListYearPanRight" class="rig-list-year-mobile-zoom" type="button" aria-label="Show later release years" disabled>→</button>
+            <button id="rigListYearZoomFit" type="button" aria-label="Fit at least 95% of each year distribution" title="Fit at least 95% of each distribution" disabled>Fit</button>
+            <button id="rigListYearZoomReset" type="button" aria-label="Reset release-year zoom" title="Reset zoom (Esc)" aria-keyshortcuts="Escape" disabled>Reset</button>
+          </div>
+        </div>
+        <div id="rigListYearCharts" class="rig-list-year-charts">
+          <section id="rigSpawnYearPanel"><h4>Tour spawns</h4><p id="rigSpawnYearSummary" hidden>Loading…</p><div class="rig-list-year-chart"><canvas id="rigSpawnYearChart" role="img" aria-label="Release-year distribution of Completed-list song appearances in tours"></canvas></div></section>
+          <section id="rigCompletedYearPanel"><h4>Your list (completed only)</h4><p id="rigCompletedYearSummary" hidden>Loading…</p><div class="rig-list-year-chart"><canvas id="rigCompletedYearChart" role="img" aria-label="Release-year distribution of the player's current Completed anime list"></canvas></div></section>
+          <section id="rigCombinedYearPanel" hidden><p id="rigCombinedYearSummary" hidden>Loading…</p><div class="rig-list-year-chart"><canvas id="rigCombinedYearChart" role="img" aria-label="Overlaid release-year distributions of tour spawns and your list (completed only)"></canvas></div></section>
+        </div>
+        <p id="rigListYearStatus" class="rig-list-year-status" role="status" aria-live="polite"></p>
+      </section>
     </div>
     <div id="socialPlaceholderView" class="placeholder-card" style="display:none;"></div>
   </div>
@@ -14240,12 +14353,14 @@
     <input id="relearnAudioProgressRange" type="range" min="0" max="100" step="0.01" value="0" aria-label="Seek audio position">
     <span id="relearnAudioProgressDuration">0:00</span>
     <div id="relearnAudioDockVolumeWrap">
-      <button id="relearnAudioDockVolumeBtn" class="relearn-audio-btn" type="button" aria-label="Volume: 50%" disabled>
+      <button id="relearnAudioDockVolumeBtn" class="relearn-audio-btn" type="button" aria-label="Volume: 50%" aria-controls="relearnAudioDockVolumePopover" aria-expanded="false" disabled>
         <img src="" data-data-src="images/sound_2.jpg" alt="Volume: 50%" loading="lazy">
       </button>
-      <div id="relearnAudioDockVolumePopover" hidden>
+      <div id="relearnAudioDockVolumePopover" role="group" aria-label="Playback volume" hidden>
         <input id="relearnAudioDockVolumeSlider" type="range" min="0" max="100" step="1" value="50" aria-label="Volume percentage">
         <span id="relearnAudioDockVolumePercent">50%</span>
+        <button id="relearnAudioDockMuteBtn" type="button" aria-pressed="false">Mute</button>
+        <span id="relearnAudioDockVolumeNotice" hidden>Use device volume</span>
       </div>
     </div>
   </div>
@@ -14779,6 +14894,8 @@ let cachedChangelogDataText = null;
 let changelogDataLoadPromise = null;
 let overviewTopDoublesMode = "general";
 let relearnAudioElement = null;
+let relearnAudioVolumeGraph = null;
+const relearnAudioVolumeBlockedOrigins = new Set();
 let relearnActiveToggleButton = null;
 let relearnActiveClipStartTime = null;
 let relearnActiveClipEndTime = null;
@@ -14941,6 +15058,8 @@ let playlistSongOrderSaveToken = 0;
 const PLAYLIST_PLAYBACK_LOOP_MODES = ["off", "twice", "playlist", "song"];
 const PLAYLIST_AUDIO_PRELOAD_LIMIT = 5;
 let playlistPlaybackContext = null;
+let playlistPlaybackHistory = [];
+let playlistMediaSessionKey = "";
 let playlistPlaybackRandomEnabled = false;
 let playlistPlaybackLoopMode = "off";
 let playlistPlaybackSongRepeated = false;
@@ -24295,7 +24414,7 @@ function renderOriginalTourRawDataTable(options = null) {
     }
   });
 
-  const toGradientHeatStyle = (col, rawValue) => {
+  const toGradientHeatStyle = (col, rawValue, suppressNegative = false) => {
     if (shouldSkipHeatForColumn(col)) return "";
     const stats = numericStatsByColumn.get(col);
     if (!stats || !Number.isFinite(stats.maxAbsDelta) || stats.maxAbsDelta <= 0) return "";
@@ -24304,6 +24423,7 @@ function renderOriginalTourRawDataTable(options = null) {
 
     const delta = numericValue - stats.median;
     const effectiveDelta = shouldInvertHeatForColumn(col) ? -delta : delta;
+    if (suppressNegative && effectiveDelta < 0) return "";
     const strength = Math.min(1, Math.abs(effectiveDelta) / stats.maxAbsDelta);
     if (strength <= 0) return "";
     // Spread from white to the same endpoint colors used by Top/Bottom 3.
@@ -24314,7 +24434,7 @@ function renderOriginalTourRawDataTable(options = null) {
     const b = Math.round(255 + (targetB - 255) * easedStrength);
     return `background-color: rgb(${r}, ${g}, ${b}) !important;`;
   };
-  const toExtremeHeatStyle = (col, rawValue) => {
+  const toExtremeHeatStyle = (col, rawValue, suppressWorst = false) => {
     const stats = extremeStatsByColumn.get(col);
     if (!stats) return "";
     const numericValue = parseNumericCellValue(rawValue);
@@ -24327,15 +24447,25 @@ function renderOriginalTourRawDataTable(options = null) {
       ? numericValue >= stats.worstCutoff
       : numericValue <= stats.worstCutoff;
     if (isBest && !isWorst) return "background-color: #5abd8a !important;";
-    if (isWorst && !isBest) return "background-color: #ed7a73 !important;";
+    if (isWorst && !isBest && !suppressWorst) return "background-color: #ed7a73 !important;";
     return "";
   };
+  const comparisonRow = options?.comparisonRow ? deriveRow(options.comparisonRow) : null;
+  const comparableDisplayValue = value => {
+    const numeric = sortNumber(value);
+    return numeric == null ? null : options?.formatValues ? Number(numeric.toFixed(3)) : numeric;
+  };
   const toCellStyle = (col, rawValue, rowIndex, variant) => {
+    const currentValue = comparableDisplayValue(rawValue);
+    const unchangedHypothetical = variant === "hypothetical" && comparisonRow
+      && currentValue != null && currentValue === comparableDisplayValue(comparisonRow[col]);
+    // Equal original/hypothetical values keep the hypothetical row above its
+    // reference and do not paint its unchanged cells red. Green still applies.
     // Keep Original as a blue reference row, without claiming a second place
     // in the final hypothetical top/bottom three.
     const heatStyle = variant === "original" ? "" : (options?.colorMode || originalTourColorMode) === "extremes"
-      ? toExtremeHeatStyle(col, rawValue)
-      : toGradientHeatStyle(col, rawValue);
+      ? toExtremeHeatStyle(col, rawValue, unchangedHypothetical)
+      : toGradientHeatStyle(col, rawValue, unchangedHypothetical);
     if (heatStyle) return ` data-stat-heat="true" style="${heatStyle}"`;
     if ((options?.colorMode || originalTourColorMode) === "extremes" && rowIndex % 2 === 1) {
       return ' style="background-color: #E8E8E8 !important;"';
@@ -24356,9 +24486,9 @@ function renderOriginalTourRawDataTable(options = null) {
     row, rowIndex, variant: options?.highlightPlayer === row["Player name"] ? "hypothetical" : ""
   }));
   if (options?.comparisonRow && displayRows.some(entry => entry.variant === "hypothetical")) {
-    displayRows.push({ row: deriveRow(options.comparisonRow), variant: "original" });
+    displayRows.push({ row: comparisonRow, variant: "original" });
     displayRows.sort((a, b) => compareRows(a.row, b.row)
-      || (a.variant === "original" ? -1 : b.variant === "original" ? 1 : 0));
+      || (a.variant === "original" ? 1 : b.variant === "original" ? -1 : 0));
     displayRows.forEach((entry, rowIndex) => { entry.rowIndex = rowIndex; });
   }
   const tbody = `<tbody>${displayRows.map(({ row, rowIndex, variant }) => {
@@ -34909,6 +35039,8 @@ function updatePlaylistPlaybackDockControls() {
 
 function clearPlaylistPlaybackContext() {
   playlistPlaybackContext = null;
+  playlistPlaybackHistory = [];
+  syncPlaylistMediaSession();
   playlistPlaybackSongRepeated = false;
   playlistPlaybackShuffleQueue = [];
   clearPlaylistAudioPreloadCache();
@@ -34984,8 +35116,17 @@ function setPlaylistPlaybackContext(context = {}) {
     String(playlistPlaybackContext.playlistId) !== playlistId ||
     String(playlistPlaybackContext.songRowKey) !== songRowKey;
 
-  if (isNewContext) playlistPlaybackSongRepeated = false;
+  if (isNewContext) {
+    playlistPlaybackSongRepeated = false;
+    if (!playlistPlaybackContext || String(playlistPlaybackContext.playlistId) !== playlistId) {
+      playlistPlaybackHistory = [];
+    } else if (!context.skipPlaybackHistory) {
+      playlistPlaybackHistory.push(String(playlistPlaybackContext.songRowKey));
+      if (playlistPlaybackHistory.length > 1000) playlistPlaybackHistory.shift();
+    }
+  }
   playlistPlaybackContext = { playlistId, songRowKey };
+  syncPlaylistMediaSession();
   const contextWork = {
     playlistId,
     songRowKey,
@@ -35029,7 +35170,7 @@ function findPlaylistAudioToggleButton(playlistId, songRowKey) {
   ) || null;
 }
 
-function playPlaylistSongFromRowKey(playlistId, songRowKey) {
+function playPlaylistSongFromRowKey(playlistId, songRowKey, contextOptions = {}) {
   const playlist = findPlaylistById(playlistId);
   const song = getPlaylistSongByRowKey(playlist, songRowKey);
   const audioLink = getPlaylistSongAudioLink(song);
@@ -35038,9 +35179,102 @@ function playPlaylistSongFromRowKey(playlistId, songRowKey) {
   const toggleBtn = findPlaylistAudioToggleButton(playlistId, songRowKey);
   toggleRelearnSongAudio(audioLink, toggleBtn, {
     ...(getPlaylistSongClipWindow(song) || {}),
-    playlistContext: { playlistId, songRowKey, preserveShuffleQueue: true }
+    playlistContext: { ...contextOptions, playlistId, songRowKey, preserveShuffleQueue: true }
   });
   return true;
+}
+
+function skipPlaylistMediaTrack(direction) {
+  if (!playlistPlaybackContext) return false;
+  const { playlistId, songRowKey } = playlistPlaybackContext;
+  const entries = getPlaylistPlayableSongEntries(findPlaylistById(playlistId));
+  if (entries.length < 2) return false;
+  const validKeys = new Set(entries.map(entry => entry.rowKey));
+  let nextKey = "";
+  if (playlistPlaybackRandomEnabled && direction < 0) {
+    while (playlistPlaybackHistory.length && !nextKey) {
+      const key = playlistPlaybackHistory.pop();
+      if (key !== songRowKey && validKeys.has(key)) nextKey = key;
+    }
+  } else if (playlistPlaybackRandomEnabled) {
+    playlistPlaybackShuffleQueue = playlistPlaybackShuffleQueue.filter(key => key !== songRowKey && validKeys.has(key));
+    if (!playlistPlaybackShuffleQueue.length) refillPlaylistShuffleQueue(songRowKey);
+    nextKey = playlistPlaybackShuffleQueue.shift() || "";
+  } else {
+    const index = entries.findIndex(entry => entry.rowKey === songRowKey);
+    nextKey = entries[(index + (direction < 0 ? -1 : 1) + entries.length) % entries.length].rowKey;
+  }
+  if (!nextKey) return false;
+  // Explicit skips bypass repeat-one/2x; the newly selected track starts its own cycle.
+  playlistPlaybackSongRepeated = false;
+  return playPlaylistSongFromRowKey(playlistId, nextKey, {
+    skipPlaybackHistory: playlistPlaybackRandomEnabled && direction < 0
+  });
+}
+
+function updatePlaylistMediaSessionPlaybackState() {
+  const session = window.navigator?.mediaSession;
+  const audio = relearnAudioElement;
+  if (!session || !playlistPlaybackContext || !playlistMediaSessionKey || !audio) return;
+  try {
+    session.playbackState = !audio.paused && !audio.ended ? "playing" : "paused";
+    if (typeof session.setPositionState !== "function") return;
+    const start = Number.isFinite(relearnActiveClipStartTime) ? relearnActiveClipStartTime : 0;
+    const end = Number.isFinite(relearnActiveClipEndTime) ? relearnActiveClipEndTime : audio.duration;
+    const duration = end - start;
+    if (!Number.isFinite(duration) || duration <= 0) { session.setPositionState(); return; }
+    session.setPositionState({ duration,
+      playbackRate: Number.isFinite(audio.playbackRate) && audio.playbackRate > 0 ? audio.playbackRate : 1,
+      position: Math.max(0, Math.min(duration, (audio.currentTime || 0) - start)) });
+  } catch (_) { /* Unsupported lock-screen controls must not interrupt audio. */ }
+}
+
+function syncPlaylistMediaSession() {
+  const session = window.navigator?.mediaSession;
+  if (!session) return;
+  const playlist = playlistPlaybackContext ? findPlaylistById(playlistPlaybackContext.playlistId) : null;
+  const song = playlist ? getPlaylistSongByRowKey(playlist, playlistPlaybackContext.songRowKey) : null;
+  const register = (action, handler) => {
+    try { session.setActionHandler(action, handler); } catch (_) { /* Not all browsers support every action. */ }
+  };
+  if (!song) {
+    if (!playlistMediaSessionKey) return;
+    playlistMediaSessionKey = "";
+    session.metadata = null;
+    session.playbackState = "none";
+    try { session.setPositionState?.(); } catch (_) { /* Optional API. */ }
+    for (const action of ['play', 'pause', 'stop', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward', 'seekto']) register(action, null);
+    return;
+  }
+  const anime = getPlaylistSongDisplayValue(song, "anime");
+  const songName = getPlaylistSongDisplayValue(song, "song");
+  const metadata = { title: anime && anime !== "—" ? anime : songName || "AMQ playlist",
+    artist: songName, album: String(playlist.name || "Playlist") };
+  const key = JSON.stringify([playlistPlaybackContext.playlistId, playlistPlaybackContext.songRowKey, metadata]);
+  if (key !== playlistMediaSessionKey) {
+    if (typeof window.MediaMetadata === "function") {
+      try { session.metadata = new window.MediaMetadata(metadata); } catch (_) { /* Optional API. */ }
+    }
+    playlistMediaSessionKey = key;
+    register('play', () => { if (relearnAudioElement?.paused) toggleRelearnPlaybackFromControls(); });
+    register('pause', () => relearnAudioElement?.pause());
+    register('stop', stopAndResetRelearnAudio);
+    register('previoustrack', () => skipPlaylistMediaTrack(-1));
+    register('nexttrack', () => skipPlaylistMediaTrack(1));
+    // Ask the OS to use track controls instead of its default ten-second seek controls.
+    register('seekbackward', null);
+    register('seekforward', null);
+    register('seekto', details => {
+      const audio = relearnAudioElement;
+      if (!audio || !Number.isFinite(details.seekTime)) return;
+      const start = Number.isFinite(relearnActiveClipStartTime) ? relearnActiveClipStartTime : 0;
+      const end = Number.isFinite(relearnActiveClipEndTime) ? relearnActiveClipEndTime : audio.duration;
+      if (!Number.isFinite(end) || end <= start) return;
+      audio.currentTime = Math.max(start, Math.min(end, start + details.seekTime));
+      updateRelearnAudioProgressUI();
+    });
+  }
+  updatePlaylistMediaSessionPlaybackState();
 }
 
 function handlePlaylistPlaybackEnded() {
@@ -35051,7 +35285,7 @@ function handlePlaylistPlaybackEnded() {
     if (!audio) return false;
     playlistPlaybackSongRepeated = true;
     audio.currentTime = Number.isFinite(relearnActiveClipStartTime) ? relearnActiveClipStartTime : 0;
-    audio.play().catch(err => {
+    playRelearnAudioElement(audio).catch(err => {
       console.error("Failed to loop playlist song audio", err);
       clearRelearnAudioButtonState(true);
     });
@@ -38828,11 +39062,20 @@ function initializeRigAnalysisMobileLayout() {
         labels.forEach(label => {
           label.style.setProperty("--rig-mobile-label-shift", "0px");
           label.style.setProperty("--rig-mobile-label-offset", "0px");
+          label.removeAttribute("data-below");
         });
         tags.forEach(tag => tag.style.setProperty("--rig-mobile-tag-shift", "0px"));
         const occupied = [...bar.querySelectorAll(".rig-analysis-year-ends > span, .rig-analysis-difficulty-ends > span")]
           .map(element => element.getBoundingClientRect());
         let maxOffset = 0;
+        let lowerLabelBottom = 0;
+        const interior = labels.filter(label => !label.matches(".start, .end"))
+          .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        const rectangles = [...occupied, ...interior.map(label => label.getBoundingClientRect())];
+        const crowdedLabels = rectangles.some((rect, index) =>
+          rectangles.slice(index + 1).some(other => rect.left < other.right + 5 && rect.right > other.left - 5));
+        // Alternate crowded interior labels across the scale; keep endpoint captions above.
+        const below = new Set(crowdedLabels ? interior.filter((label, index) => index % 2 === 1) : []);
         // Reserve both endpoints before fitting the interior quantile labels.
         const ordered = [...labels.filter(label => label.matches(".start, .end")), ...labels.filter(label => !label.matches(".start, .end"))];
         ordered.forEach(label => {
@@ -38842,7 +39085,8 @@ function initializeRigAnalysisMobileLayout() {
           let candidate;
           do {
             const offset = lane * 18;
-            candidate = { left: rect.left + shift, right: rect.right + shift, top: rect.top - offset, bottom: rect.bottom - offset };
+            const top = below.has(label) ? bounds.top + 30 + offset : rect.top - offset;
+            candidate = { left: rect.left + shift, right: rect.right + shift, top, bottom: top + rect.height };
             if (!occupied.some(other => candidate.left < other.right + 5 && candidate.right > other.left - 5
               && candidate.top < other.bottom + 1 && candidate.bottom > other.top - 1)) break;
             lane += 1;
@@ -38850,7 +39094,12 @@ function initializeRigAnalysisMobileLayout() {
           const offset = lane * 18;
           label.style.setProperty("--rig-mobile-label-shift", `${shift}px`);
           label.style.setProperty("--rig-mobile-label-offset", `${offset}px`);
-          maxOffset = Math.max(maxOffset, offset);
+          if (below.has(label)) {
+            label.dataset.below = 'true';
+            lowerLabelBottom = Math.max(lowerLabelBottom, 30 + offset + rect.height);
+          } else {
+            maxOffset = Math.max(maxOffset, offset);
+          }
           occupied.push(candidate);
         });
         bar.style.setProperty("--rig-mobile-label-room", `${Math.max(20, maxOffset + 6)}px`);
@@ -38860,18 +39109,44 @@ function initializeRigAnalysisMobileLayout() {
           const shift = Math.max(bounds.left - rect.left, Math.min(0, bounds.right - rect.right));
           tag.style.setProperty("--rig-mobile-tag-shift", `${shift}px`);
         });
-        const mean = bar.querySelector(".rig-analysis-year-marker.mean .rig-analysis-year-tag");
-        const median = bar.querySelector(".rig-analysis-year-marker.median .rig-analysis-year-tag");
-        if (mean || median) {
-          const medianHeight = median?.getBoundingClientRect().height || 0;
-          const meanHeight = mean?.getBoundingClientRect().height || 0;
-          const stem = Math.max(40, 12 + medianHeight + 10);
-          bar.style.setProperty("--rig-mobile-mean-stem", `${stem}px`);
-          bar.style.setProperty("--rig-mobile-bar-height", `${Math.max(86, 22 + stem - 2 + meanHeight + 8, 34 + medianHeight + 8)}px`);
-        } else {
-          const height = tags[0]?.getBoundingClientRect().height || 0;
-          bar.style.setProperty("--rig-mobile-bar-height", `${Math.max(72, 22 + 12 + 4 + height + 8)}px`);
+        const tagHeight = Math.max(0, ...tags.map(tag => tag.getBoundingClientRect().height));
+        const stem = lowerLabelBottom ? Math.max(12, lowerLabelBottom - 22 + 10) : 12;
+        bar.style.setProperty("--rig-mobile-stem-height", `${stem}px`);
+        const minimumHeight = bar.matches('.rig-analysis-year-bar') ? 86 : 72;
+        bar.style.setProperty("--rig-mobile-bar-height", `${Math.max(minimumHeight, 22 + stem + tagHeight + 8)}px`);
+        let connectors = bar.querySelector('.rig-mobile-connectors');
+        if (!connectors) {
+          connectors = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          connectors.classList.add('rig-mobile-connectors');
+          connectors.setAttribute('aria-hidden', 'true');
+          bar.appendChild(connectors);
         }
+        const markers = [...bar.querySelectorAll('.rig-analysis-year-marker, .rig-analysis-difficulty-marker')];
+        markers.forEach((marker, index) => {
+          let path = connectors.querySelector(`[data-marker="${index}"]`);
+          if (!path) {
+            path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.dataset.marker = String(index);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            connectors.appendChild(path);
+          }
+          const markerRect = marker.getBoundingClientRect();
+          if (!markerRect.width || !markerRect.height) {
+            path.style.display = 'none';
+            return;
+          }
+          const tag = marker.querySelector('.rig-analysis-year-tag, .rig-analysis-difficulty-tag');
+          const rect = tag.getBoundingClientRect();
+          const anchorX = markerRect.left + markerRect.width / 2 - bounds.left;
+          path.setAttribute('d', `M ${anchorX} 22 L ${anchorX} ${rect.top - bounds.top + 1}`);
+          path.setAttribute('stroke', getComputedStyle(marker, '::before').backgroundColor);
+          path.setAttribute('opacity', '0.45');
+          path.style.display = '';
+          marker.dataset.routed = 'true';
+        });
       });
     });
   };
@@ -38883,7 +39158,531 @@ function initializeRigAnalysisMobileLayout() {
   schedule();
 }
 
-function renderRigAnalysisView() {
+let rigListYearCharts = [];
+let rigListYearViewMode = 'separate';
+let rigListYearZoomState = null;
+const rigListYearCache = new Map();
+const rigListYearRequests = new Map();
+
+function attachRigListYearZoomBrush(chart) {
+  const canvas = chart.canvas, wrap = canvas?.parentElement;
+  if (!wrap) return;
+  chart.$rigListYearBrushCleanup?.();
+  const brush = document.createElement('div');
+  brush.className = 'rig-list-year-brush';
+  Object.assign(brush.style, { position: 'absolute', display: 'none', pointerEvents: 'none',
+    background: 'rgba(88, 111, 138, 0.20)', border: '1px solid rgba(88, 111, 138, 0.72)' });
+  wrap.appendChild(brush);
+  const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)');
+  let drag = null;
+  const cancel = () => { drag = null; brush.style.display = 'none'; };
+  const position = event => {
+    const rect = canvas.getBoundingClientRect();
+    return { x: (event.clientX - rect.left) * chart.width / rect.width,
+      y: (event.clientY - rect.top) * chart.height / rect.height };
+  };
+  const draw = x => {
+    const area = chart.chartArea;
+    const ratioX = canvas.clientWidth / chart.width, ratioY = canvas.clientHeight / chart.height;
+    Object.assign(brush.style, { display: 'block',
+      left: `${canvas.offsetLeft + Math.min(drag.start, x) * ratioX}px`,
+      top: `${canvas.offsetTop + area.top * ratioY}px`,
+      width: `${Math.abs(x - drag.start) * ratioX}px`,
+      height: `${(area.bottom - area.top) * ratioY}px` });
+  };
+  const start = event => {
+    if (mobile.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
+    const area = chart.chartArea, scale = chart.scales.x;
+    if (!area || !scale || !rigListYearZoomState || rigListYearZoomState.years.length < 2) return;
+    const point = position(event);
+    if (point.x < area.left || point.x > area.right || point.y < area.top || point.y > area.bottom) return;
+    drag = { pointerId: event.pointerId, start: point.x };
+    draw(point.x);
+    event.preventDefault();
+  };
+  const move = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (mobile.matches) { cancel(); return; }
+    const area = chart.chartArea;
+    draw(Math.max(area.left, Math.min(area.right, position(event).x)));
+  };
+  const end = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (mobile.matches) { cancel(); return; }
+    const area = chart.chartArea, scale = chart.scales.x;
+    const x = Math.max(area.left, Math.min(area.right, position(event).x));
+    const left = Math.min(drag.start, x), right = Math.max(drag.start, x);
+    cancel();
+    if ((right - left) * canvas.clientWidth / chart.width < 10) return;
+    const a = Number(scale.getValueForPixel(left)), b = Number(scale.getValueForPixel(right));
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return;
+    // Category-scale values are year-bin indexes, including after prior zooms.
+    setRigListYearChartRange(Math.floor(Math.min(a, b)), Math.ceil(Math.max(a, b)));
+  };
+  const onCancel = event => { if (drag?.pointerId === event.pointerId) cancel(); };
+  canvas.addEventListener('pointerdown', start);
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', onCancel);
+  window.addEventListener('blur', cancel);
+  chart.$rigListYearBrushCleanup = () => {
+    cancel(); brush.remove();
+    canvas.removeEventListener('pointerdown', start);
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('blur', cancel);
+    delete chart.$rigListYearBrushCleanup;
+  };
+}
+
+function syncRigListYearHover(source, event) {
+  if (rigListYearCharts.length !== 2 || !rigListYearCharts.includes(source)) return;
+  const hits = event.type === 'mouseout' ? []
+    : source.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false);
+  const year = hits.length ? source.data.labels[hits[0].index] : null;
+  for (const chart of rigListYearCharts) {
+    if (chart === source) continue;
+    const index = year === null ? -1 : chart.data.labels.indexOf(year);
+    const bar = index < 0 ? null : chart.getDatasetMeta(0).data[index];
+    const active = bar ? [{ datasetIndex: 0, index }] : [];
+    chart.setActiveElements(active);
+    chart.tooltip?.setActiveElements(active, bar ? bar.getCenterPoint() : { x: 0, y: 0 });
+    chart.update('none');
+  }
+}
+
+function expandRigListYearHoverTargets(chart) {
+  chart.data.datasets.forEach((dataset, datasetIndex) => {
+    chart.getDatasetMeta(datasetIndex).data.forEach((bar, index) => {
+      if (bar.$rigListYearOriginalInRange) return;
+      bar.$rigListYearOriginalInRange = bar.inRange;
+      bar.inRange = function(mouseX, mouseY, useFinalPosition) {
+        const value = Number(chart.data.datasets[datasetIndex]?.data[index]);
+        if (!Number.isFinite(value) || value <= 0) return false;
+        if (this.$rigListYearOriginalInRange(mouseX, mouseY, useFinalPosition)) return true;
+        const { x, y, base, width } = this.getProps(['x', 'y', 'base', 'width'], useFinalPosition);
+        const area = chart.chartArea;
+        if (!area || ![mouseX, mouseY, x, y, base, width].every(Number.isFinite)) return false;
+        // Expand only the hit test. Drawing and percentage values stay untouched.
+        // Preserve the bar's horizontal bounds, so adjacent/empty years never steal hover.
+        const top = Math.min(y, base - 12);
+        return mouseX >= Math.max(area.left, x - width / 2)
+          && mouseX <= Math.min(area.right, x + width / 2)
+          && mouseY >= Math.max(area.top, top) && mouseY <= Math.min(area.bottom, base);
+      };
+    });
+  });
+}
+
+function buildRigListYearChartConfig(years, counts, color, maxPercent) {
+  const values = new Map(counts || []);
+  const total = [...values.values()].reduce((sum, count) => sum + count, 0);
+  return {
+    type: 'bar',
+    plugins: [{ id: 'rigListYearDragZoom', afterInit: chart => attachRigListYearZoomBrush(chart),
+      afterDestroy: chart => chart.$rigListYearBrushCleanup?.() },
+      { id: 'rigListYearHoverTargets', afterDatasetsUpdate: chart => expandRigListYearHoverTargets(chart) },
+      { id: 'rigListYearParallelHover', afterEvent(chart, args) {
+        if (!args.replay) syncRigListYearHover(chart, args.event);
+      } }],
+    data: { labels: years, datasets: [{ data: years.map(year => total ? 100 * (values.get(year) || 0) / total : 0),
+      backgroundColor: color, borderWidth: 0, borderRadius: 2, categoryPercentage: 1, barPercentage: 0.96 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'nearest', intersect: true },
+      plugins: { legend: { display: false }, tooltip: { callbacks: {
+        title: items => String(items[0]?.label || ''),
+        label: item => `${values.get(Number(item.label)) || 0} (${Number(item.raw).toFixed(1)}%)`
+      } } },
+      scales: {
+        x: { title: { display: true, text: 'Anime release year' }, grid: { display: false },
+          ticks: { autoSkip: true, maxTicksLimit: 10, maxRotation: 45, minRotation: 0 } },
+        y: { beginAtZero: true, max: maxPercent, title: { display: true, text: 'Share (%)' },
+          ticks: { callback: value => `${value}%`, maxTicksLimit: 6 }, grid: { color: 'rgba(148,163,184,0.18)' } }
+      }
+    }
+  };
+}
+
+function buildRigListYearCombinedChartConfig(years, spawnCounts, listCounts, maxPercent) {
+  const config = buildRigListYearChartConfig(years, spawnCounts, 'rgba(59,130,246,0.40)', maxPercent);
+  const listConfig = buildRigListYearChartConfig(years, listCounts, 'rgba(38,166,154,0.40)', maxPercent);
+  config.data.datasets = [
+    { ...config.data.datasets[0], label: 'Tour spawns', borderColor: 'rgba(59,130,246,0.9)', borderWidth: 1, grouped: false },
+    { ...listConfig.data.datasets[0], label: 'Your list (completed only)', borderColor: 'rgba(38,166,154,0.9)', borderWidth: 1, grouped: false }
+  ];
+  config.options.plugins.legend.display = true;
+  config.options.plugins.legend.labels = { boxWidth: 18, padding: 16 };
+  config.options.interaction = { mode: 'index', intersect: true };
+  const countsByDataset = [new Map(spawnCounts || []), new Map(listCounts || [])];
+  config.options.plugins.tooltip.callbacks.label = item =>
+    `${config.data.datasets[item.datasetIndex].label}: ${countsByDataset[item.datasetIndex].get(Number(item.label)) || 0} (${Number(item.raw).toFixed(1)}%)`;
+  // Percentages share a baseline and overlay; adding them would change their meaning.
+  config.options.scales.x.stacked = false;
+  config.options.scales.y.stacked = false;
+  return config;
+}
+
+function syncRigListYearControls() {
+  const state = rigListYearZoomState;
+  const ready = Boolean(state?.years.length && rigListYearCharts.length);
+  const last = ready ? state.years.length - 1 : 0;
+  const full = !ready || (state.min === 0 && state.max === last);
+  const disabled = {
+    rigListYearZoomIn: !ready || state.max - state.min <= 1,
+    rigListYearZoomOut: full,
+    rigListYearPanLeft: !ready || state.min === 0,
+    rigListYearPanRight: !ready || state.max === last,
+    rigListYearZoomFit: !ready,
+    rigListYearZoomReset: full
+  };
+  for (const [id, value] of Object.entries(disabled)) {
+    const button = document.getElementById(id);
+    if (button) button.disabled = value;
+  }
+  const label = document.getElementById('rigListYearZoomRange');
+  if (label) label.textContent = ready ? `${state.years[state.min]}–${state.years[state.max]}` : '—';
+}
+
+function setRigListYearChartRange(min, max) {
+  const state = rigListYearZoomState;
+  if (!state?.years.length || !rigListYearCharts.length) return;
+  const range = clampTrendZoomRange(state.years.length, min, max);
+  state.min = range.min; state.max = range.max;
+  for (const chart of rigListYearCharts) {
+    // Chart.js category scales take year-bin indexes, not numeric calendar years.
+    chart.options.scales.x.min = state.min;
+    chart.options.scales.x.max = state.max;
+    chart.update('none');
+  }
+  syncRigListYearControls();
+}
+
+function getRigListYearFitRange(years, distributions, coverage = 0.95) {
+  if (!years.length) return null;
+  const groups = distributions.map(values => years.map((_, i) => Math.max(0, Number(values[i]) || 0)))
+    .map(values => ({ values, total: values.reduce((sum, value) => sum + value, 0) }))
+    .filter(group => group.total > 0);
+  if (!groups.length) return null;
+  const targets = groups.map(group => group.total * coverage);
+  const sums = groups.map(() => 0);
+  const covered = () => sums.every((sum, i) => sum + groups[i].total * 1e-10 >= targets[i]);
+  let right = 0;
+  let best = { min: 0, max: years.length - 1 };
+  for (let left = 0; left < years.length; left++) {
+    while (right < years.length && !covered()) {
+      groups.forEach((group, i) => { sums[i] += group.values[right]; });
+      right++;
+    }
+    if (!covered()) break;
+    // Prefer the newer range when two equally short ranges contain enough data.
+    if (right - 1 - left <= best.max - best.min) best = { min: left, max: right - 1 };
+    groups.forEach((group, i) => { sums[i] -= group.values[left]; });
+  }
+  return best;
+}
+
+function fitRigListYearCharts() {
+  const state = rigListYearZoomState;
+  if (!state?.years.length || !rigListYearCharts.length) return;
+  const distributions = rigListYearCharts.flatMap(chart => chart.data.datasets.map(dataset => dataset.data));
+  const range = getRigListYearFitRange(state.years, distributions);
+  if (range) setRigListYearChartRange(range.min, range.max);
+}
+
+function resetRigListYearZoom() {
+  const host = document.getElementById('rigListYearComparison');
+  const state = rigListYearZoomState;
+  if (!host?.getClientRects().length || !state?.years.length || !rigListYearCharts.length) return false;
+  const last = state.years.length - 1;
+  if (state.min === 0 && state.max === last) return false;
+  setRigListYearChartRange(0, last);
+  return true;
+}
+
+function zoomRigListYearCharts(factor) {
+  const state = rigListYearZoomState;
+  if (!state?.years.length) return;
+  const span = Math.max(1, (state.max - state.min) * factor);
+  // Keep the newest visible year in view as the zoom changes.
+  setRigListYearChartRange(state.max - span, state.max);
+}
+
+function panRigListYearCharts(direction) {
+  const state = rigListYearZoomState;
+  if (!state?.years.length) return;
+  const shift = Math.max(1, Math.round((state.max - state.min + 1) / 3)) * direction;
+  setRigListYearChartRange(state.min + shift, state.max + shift);
+}
+
+function bindRigListYearControls() {
+  for (const [mode, id] of [['separate', 'rigListYearSeparate'], ['combined', 'rigListYearCombined'], ['top_down', 'rigListYearTopDown']]) {
+    const button = document.getElementById(id);
+    if (!button) continue;
+    button.setAttribute('aria-pressed', String(mode === rigListYearViewMode));
+    button.onclick = () => {
+      if (rigListYearViewMode === mode) return;
+      rigListYearViewMode = mode;
+      renderRigListYearDistributions();
+    };
+  }
+  document.getElementById('rigListYearCharts')?.classList.toggle('is-top-down', rigListYearViewMode === 'top_down');
+  for (const id of ['rigSpawnYearPanel', 'rigCompletedYearPanel']) {
+    const panel = document.getElementById(id);
+    if (panel) panel.hidden = rigListYearViewMode === 'combined';
+  }
+  const combined = document.getElementById('rigCombinedYearPanel');
+  if (combined) combined.hidden = rigListYearViewMode !== 'combined';
+  const actions = {
+    rigListYearZoomIn: () => zoomRigListYearCharts(0.65),
+    rigListYearZoomOut: () => zoomRigListYearCharts(1 / 0.65),
+    rigListYearPanLeft: () => panRigListYearCharts(-1),
+    rigListYearPanRight: () => panRigListYearCharts(1),
+    rigListYearZoomFit: fitRigListYearCharts,
+    rigListYearZoomReset: () => setRigListYearChartRange(0, (rigListYearZoomState?.years.length || 1) - 1)
+  };
+  for (const [id, action] of Object.entries(actions)) {
+    const button = document.getElementById(id);
+    if (button) button.onclick = action;
+  }
+  syncRigListYearControls();
+}
+
+function getRigListYearAccountUrl(actual) {
+  try {
+    const url = new URL(actual.url);
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (actual.source === 'mal' && ['myanimelist.net', 'www.myanimelist.net'].includes(url.hostname)
+      && ['profile', 'animelist'].includes(parts[0]) && parts[1]) {
+      return `https://myanimelist.net/animelist/${encodeURIComponent(decodeURIComponent(parts[1]))}`;
+    }
+    if (actual.source === 'anilist' && url.hostname === 'anilist.co' && parts[0] === 'user' && parts[1]) {
+      return `https://anilist.co/user/${encodeURIComponent(decodeURIComponent(parts[1]))}/animelist`;
+    }
+  } catch (_) { /* Missing or invalid account URLs remain plain text. */ }
+  return '';
+}
+
+function renderRigListYearFooter(status, actual, spawns) {
+  const sourceLabel = actual.source === 'mal' ? 'MAL list' : 'AniList list';
+  const accountUrl = getRigListYearAccountUrl(actual);
+  const label = document.createElement(accountUrl ? 'a' : 'span');
+  label.textContent = sourceLabel;
+  if (accountUrl) {
+    label.href = accountUrl;
+    label.target = '_blank';
+    label.rel = 'noopener noreferrer';
+  }
+  const count = value => Number(value || 0).toLocaleString();
+  const date = actual.asOf ? String(actual.asOf).slice(0, 10) : 'date unavailable';
+  status.replaceChildren(label, document.createTextNode(` updated ${date}. Excluded ${count(actual.missingYear)} entries.`),
+    document.createElement('br'), document.createTextNode(`Found ${count(spawns.totalAppearances)} appearances across ${count(spawns.tourCount)} tours. Uses ${count(actual.totalCompleted)} completed anime from your list.`));
+  const warnings = [];
+  if (actual.status === 'stale') warnings.push('Using a saved list; the latest refresh failed.');
+  if (spawns.missingYear) warnings.push(`${count(spawns.missingYear)} appearances with unknown release year excluded.`);
+  if (!actual.countsVerified) warnings.push('The downloaded list counts could not be independently verified.');
+  if (!spawns.totalAppearances) warnings.push('No matching Completed-list spawns in this range.');
+  if (warnings.length) status.append(document.createElement('br'), document.createTextNode(warnings.join(' ')));
+}
+
+function renderRigListYearDistributions() {
+  const host = document.getElementById('rigListYearComparison');
+  const playerId = String(currentPlayerId || '');
+  if (!host || !playerId) return;
+  // Keep the title/status visible, but never flash the previous player's charts.
+  host.hidden = false;
+  host.classList.add('is-empty');
+  const status = document.getElementById('rigListYearStatus');
+  const spawnSummary = document.getElementById('rigSpawnYearSummary');
+  const listSummary = document.getElementById('rigCompletedYearSummary');
+  const combinedSummary = document.getElementById('rigCombinedYearSummary');
+  const mode = getRigAnalysisModeValue();
+  const key = playerId;
+  rigListYearCharts.forEach(chart => chart.destroy());
+  rigListYearCharts = [];
+  if (rigListYearZoomState?.playerId !== playerId) rigListYearZoomState = null;
+  bindRigListYearControls();
+  if (!rigListYearCache.has(key)) {
+    status.innerText = 'Loading Completed-list comparison…';
+    spawnSummary.innerText = 'Loading…'; listSummary.innerText = 'Loading…'; combinedSummary.innerText = 'Loading…';
+    if (!rigListYearRequests.has(key)) {
+      const request = fetch(dataUrl(`rig_analysis/year_distributions/${encodeURIComponent(playerId)}.json`))
+        .then(response => { if (!response.ok) throw new Error('The year-distribution data could not be loaded. Please refresh the data and try again.'); return response.json(); })
+        .then(payload => {
+          if (payload?.schemaVersion !== 1 || String(payload.playerId) !== playerId || !payload.list || !payload.spawnRanges) throw new Error('Invalid year-distribution data.');
+          rigListYearCache.set(key, payload);
+        }).catch(error => rigListYearCache.set(key, { error: error.message }))
+        .finally(() => {
+          rigListYearRequests.delete(key);
+          if (String(currentPlayerId || '') === playerId && activeSection === 'social'
+            && activeSubSectionBySection.social === 'Rig / List analysis') renderRigListYearDistributions();
+        });
+      rigListYearRequests.set(key, request);
+    }
+    return;
+  }
+  const payload = rigListYearCache.get(key);
+  if (payload.error) { host.hidden = false; status.innerText = payload.error; spawnSummary.innerText = 'Unavailable'; listSummary.innerText = 'Unavailable'; combinedSummary.innerText = 'Unavailable'; return; }
+  if (['missing', 'unavailable'].includes(payload.list.status)) {
+    status.innerText = payload.list.status === 'missing'
+      ? 'No public MAL/AniList list is registered for this player.'
+      : 'The registered list could not be retrieved. It may be private or unavailable; this is not an empty Completed list.';
+    return;
+  }
+  host.classList.remove('is-empty');
+  const spawns = payload.spawnRanges[mode] || { yearCounts: [], totalAppearances: 0, missingYear: 0 };
+  const actual = payload.list;
+  spawnSummary.innerText = `${Number(spawns.totalAppearances || 0).toLocaleString()} appearances · ${Number(spawns.tourCount || 0).toLocaleString()} tours`;
+  listSummary.innerText = `${Number(actual.totalCompleted || 0).toLocaleString()} completed anime`;
+  combinedSummary.innerText = `${spawnSummary.innerText} · ${listSummary.innerText}`;
+  renderRigListYearFooter(status, actual, spawns);
+  const allYears = [...spawns.yearCounts, ...actual.yearCounts].map(([year]) => Number(year)).filter(Number.isFinite);
+  if (!allYears.length) return;
+  const firstYear = Math.min(...allYears), lastYear = Math.max(...allYears);
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+  const highest = Math.max(...[spawns.yearCounts, actual.yearCounts].flatMap(counts => {
+    const total = counts.reduce((sum, [, count]) => sum + count, 0);
+    return counts.map(([, count]) => total ? 100 * count / total : 0);
+  }), 1);
+  const maxPercent = Math.min(100, Math.ceil(highest / 5) * 5);
+  const previous = rigListYearZoomState;
+  let min = 0, max = years.length - 1;
+  if (previous && (previous.min > 0 || previous.max < previous.years.length - 1)) {
+    const range = clampTrendZoomRange(years.length,
+      previous.years[previous.min] - years[0], previous.years[previous.max] - years[0]);
+    min = range.min; max = range.max;
+  }
+  rigListYearZoomState = { playerId, years, min, max };
+  if (rigListYearViewMode === 'combined') {
+    const config = buildRigListYearCombinedChartConfig(years, spawns.yearCounts, actual.yearCounts, maxPercent);
+    config.options.scales.x.min = min; config.options.scales.x.max = max;
+    rigListYearCharts.push(new Chart(document.getElementById('rigCombinedYearChart'), config));
+  } else {
+    for (const [id, counts, color] of [['rigSpawnYearChart', spawns.yearCounts, 'rgba(59,130,246,0.58)'],
+      ['rigCompletedYearChart', actual.yearCounts, 'rgba(38,166,154,0.55)']]) {
+      const config = buildRigListYearChartConfig(years, counts, color, maxPercent);
+      config.options.scales.x.min = min; config.options.scales.x.max = max;
+      rigListYearCharts.push(new Chart(document.getElementById(id), config));
+    }
+  }
+  syncRigListYearControls();
+}
+
+function getRigAnalysisSummaryDefinition(value) {
+  const modes = {
+    median_mean: ['median', 'mean'], mean_mean: ['mean', 'mean'],
+    median_median: ['median', 'median'], mean_median: ['mean', 'median']
+  };
+  const mode = Object.prototype.hasOwnProperty.call(modes, value) ? value : 'median_mean';
+  const [year, difficulty] = modes[mode];
+  return { mode, year, difficulty,
+    yearField: year === 'mean' ? 'averageYear' : 'medianYear',
+    seasonField: year === 'mean' ? 'averageSeasonIndex' : 'medianSeasonIndex',
+    difficultyField: difficulty === 'mean' ? 'averageCorrectPercentage' : 'medianCorrectPercentage',
+    yearLabel: year === 'mean' ? 'Mean Year' : 'Median Year',
+    difficultyLabel: difficulty === 'mean' ? 'Mean Difficulty' : 'Median Difficulty' };
+}
+
+function bindRigAnalysisSummaryDropdown() {
+  const dropdown = document.getElementById('rigAnalysisSummaryDropdown');
+  const trigger = document.getElementById('rigAnalysisSummaryTrigger');
+  const select = document.getElementById('rigAnalysisSummaryMode');
+  if (!dropdown || !trigger || !select) return;
+  const options = Array.from(dropdown.querySelectorAll('[data-summary-mode]'));
+  const selectedIndex = () => options.findIndex(option => option.dataset.summaryMode === select.value);
+  options.forEach(option => option.setAttribute('aria-checked', String(option.dataset.summaryMode === select.value)));
+  document.getElementById('rigAnalysisSummaryValue').textContent = options[selectedIndex()]?.textContent || '';
+  if (dropdown.dataset.bound) return;
+  dropdown.dataset.bound = 'true';
+  dropdown.addEventListener('toggle', () => {
+    trigger.setAttribute('aria-expanded', String(dropdown.open));
+    if (dropdown.open && document.activeElement === trigger) options[selectedIndex()]?.focus();
+  });
+  options.forEach(option => option.addEventListener('click', () => {
+    dropdown.open = false;
+    select.value = option.dataset.summaryMode;
+    renderRigAnalysisView(false);
+    trigger.focus();
+  }));
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dropdown.open) {
+      event.preventDefault(); event.stopPropagation(); dropdown.open = false; trigger.focus(); return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault(); event.stopPropagation();
+    const wasOpen = dropdown.open;
+    dropdown.open = true;
+    const index = options.indexOf(event.target);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
+      : !wasOpen || index < 0 ? selectedIndex()
+      : (index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+    options[next]?.focus();
+  });
+  dropdown.addEventListener('focusout', event => {
+    if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
+  });
+}
+
+function bindRigAnalysisHeaderSpacing() {
+  const section = document.getElementById('socialSection');
+  const header = section?.querySelector('.social-page-header');
+  const view = document.getElementById('otherToolsRigAnalysisView');
+  const footer = document.getElementById('rigAnalysisDifficultySub');
+  if (!header || !view || !footer || header.dataset.spacingBound) return;
+  header.dataset.spacingBound = '1';
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    if (window.innerWidth <= 760 || !view.getClientRects().length) {
+      header.style.removeProperty('--rig-header-spacing');
+      return;
+    }
+    const empty = document.getElementById('rigAnalysisEmpty');
+    if (empty && getComputedStyle(empty).display !== 'none') {
+      header.style.removeProperty('--rig-header-spacing');
+      return;
+    }
+    // Use document coordinates so scrolling never changes the spacing.
+    // Share the spare viewport height equally above and below the title.
+    const currentPadding = parseFloat(getComputedStyle(header).paddingTop) || 0;
+    const unpaddedBottom = footer.getBoundingClientRect().bottom + window.scrollY - 2 * currentPadding;
+    const padding = Math.max(12, Math.floor((window.innerHeight - 32 - unpaddedBottom) / 2));
+    const value = `${padding}px`;
+    if (header.style.getPropertyValue('--rig-header-spacing') !== value) {
+      header.style.setProperty('--rig-header-spacing', value);
+    }
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(view);
+    observer.observe(header);
+  }
+  window.addEventListener('resize', schedule);
+  document.fonts?.ready.then(schedule);
+  schedule();
+}
+
+function renderRigAnalysisView(refreshHistograms = true) {
+  bindRigAnalysisHeaderSpacing();
+  const summarySelect = document.getElementById('rigAnalysisSummaryMode');
+  const summary = getRigAnalysisSummaryDefinition(summarySelect?.value);
+  if (summarySelect) {
+    summarySelect.value = summary.mode;
+    summarySelect.onchange = () => renderRigAnalysisView(false);
+  }
+  bindRigAnalysisSummaryDropdown();
+  const yearTitle = document.getElementById('rigAnalysisYearTitle');
+  const difficultyTitle = document.getElementById('rigAnalysisDifficultyTitle');
+  if (yearTitle) yearTitle.innerText = "Average Year";
+  if (difficultyTitle) difficultyTitle.innerText = "Average Difficulty";
+  if (refreshHistograms && typeof renderRigListYearDistributions === 'function') renderRigListYearDistributions();
   const yearValueEl = document.getElementById("rigAnalysisYearValue");
   const yearRangeEl = document.getElementById("rigAnalysisYearRange");
   const yearPercentilesEl = document.getElementById("rigAnalysisYearPercentiles");
@@ -38902,10 +39701,6 @@ function renderRigAnalysisView() {
   const difficultyMarkerEl = document.getElementById("rigAnalysisDifficultyMarker");
   const difficultyTagEl = document.getElementById("rigAnalysisDifficultyTag");
   const difficultySubEl = document.getElementById("rigAnalysisDifficultySub");
-  const avgRigValueEl = document.getElementById("rigAnalysisAvgRigValue");
-  const avgRigSubEl = document.getElementById("rigAnalysisAvgRigSub");
-  const avgRigPctValueEl = document.getElementById("rigAnalysisAvgRigPctValue");
-  const avgRigPctSubEl = document.getElementById("rigAnalysisAvgRigPctSub");
   const emptyEl = document.getElementById("rigAnalysisEmpty");
   if (
     !yearValueEl || !yearRangeEl || !yearPercentilesEl || !yearLegendEl || !yearSubEl || !yearTrackEl
@@ -38913,8 +39708,6 @@ function renderRigAnalysisView() {
     || !yearMeanTagEl || !yearMedianTagEl
     || !difficultyValueEl || !difficultyRangeEl || !difficultyPercentilesEl || !difficultyLegendEl
     || !difficultyTrackEl || !difficultyMarkerEl || !difficultyTagEl || !difficultySubEl
-    || !avgRigValueEl || !avgRigSubEl
-    || !avgRigPctValueEl || !avgRigPctSubEl
     || !emptyEl
   ) return;
 
@@ -38937,12 +39730,8 @@ function renderRigAnalysisView() {
     difficultyLegendEl.innerHTML = "";
     difficultyTrackEl.style.setProperty("background", "#e2e8f0", "important");
     difficultyMarkerEl.style.display = "none";
-    difficultyTagEl.innerText = "Mean Difficulty: —%";
+    difficultyTagEl.innerText = `${summary.difficultyLabel}: —%`;
     difficultySubEl.innerText = "Loading...";
-    avgRigValueEl.innerText = "—";
-    avgRigSubEl.innerText = "";
-    avgRigPctValueEl.innerText = "—";
-    avgRigPctSubEl.innerText = "";
     emptyEl.style.display = "block";
     emptyEl.innerText = "Loading rig analysis...";
     return;
@@ -38974,12 +39763,8 @@ function renderRigAnalysisView() {
     difficultyLegendEl.innerHTML = "";
     difficultyTrackEl.style.setProperty("background", "#e2e8f0", "important");
     difficultyMarkerEl.style.display = "none";
-    difficultyTagEl.innerText = "Mean Difficulty: —%";
+    difficultyTagEl.innerText = `${summary.difficultyLabel}: —%`;
     difficultySubEl.innerText = availability.title;
-    avgRigValueEl.innerText = "—";
-    avgRigSubEl.innerText = availability.title;
-    avgRigPctValueEl.innerText = "—";
-    avgRigPctSubEl.innerText = availability.title;
     emptyEl.style.display = "block";
     emptyEl.innerText = availability.message;
     return;
@@ -38992,18 +39777,16 @@ function renderRigAnalysisView() {
   const averageSeasonText = String(vintageEntry && vintageEntry.averageSeason ? vintageEntry.averageSeason : "—");
   const averageYearRaw = Number(vintageEntry && vintageEntry.averageYear);
   const averageYearValue = isValidYearValue(averageYearRaw) ? averageYearRaw : null;
-  const averageYearText = Number.isFinite(averageYearValue) ? averageYearValue.toFixed(3) : "—";
   const medianSeasonText = String(vintageEntry && vintageEntry.medianSeason ? vintageEntry.medianSeason : "—");
   const medianYearRaw = Number(vintageEntry && vintageEntry.medianYear);
   const medianYearValue = isValidYearValue(medianYearRaw) ? medianYearRaw : null;
-  const medianYearText = Number.isFinite(medianYearValue) ? medianYearValue.toFixed(3) : "—";
-  const difficultyRawValue = difficultyEntry && Object.prototype.hasOwnProperty.call(difficultyEntry, "averageCorrectPercentage")
-    ? difficultyEntry.averageCorrectPercentage
+  const difficultyRawValue = difficultyEntry && Object.prototype.hasOwnProperty.call(difficultyEntry, summary.difficultyField)
+    ? difficultyEntry[summary.difficultyField]
     : undefined;
   const difficultyValue = difficultyRawValue == null ? NaN : Number(difficultyRawValue);
   const difficultyText = Number.isFinite(difficultyValue) ? `${difficultyValue.toFixed(1)}%` : "—";
 
-  const difficultyRawValues = getRigAnalysisNumericValues(modeData.difficultyPayload, "averageCorrectPercentage");
+  const difficultyRawValues = getRigAnalysisNumericValues(modeData.difficultyPayload, summary.difficultyField);
   const difficultyValues = [...difficultyRawValues];
   if (Number.isFinite(difficultyValue) && !difficultyValues.includes(difficultyValue)) {
     difficultyValues.push(difficultyValue);
@@ -39019,16 +39802,14 @@ function renderRigAnalysisView() {
     else difficultyLabel = "free";
   }
 
-  const medianSeasonIndexValue = Number(vintageEntry && vintageEntry.medianSeasonIndex);
-  const medianSeasonValues = getRigAnalysisNumericValues(modeData.vintagePayload, "medianSeasonIndex");
-  const medianSeasonPercentile = computePercentileFromValues(medianSeasonIndexValue, medianSeasonValues);
-  const seasonRank = computeRankFromValues(medianSeasonIndexValue, medianSeasonValues, "asc");
-  const medianYearValues = getRigAnalysisNumericValues(modeData.vintagePayload, "medianYear").filter(isValidYearValue);
-  const averageYearValues = getRigAnalysisNumericValues(modeData.vintagePayload, "averageYear").filter(isValidYearValue);
-  const yearRangeSource = [...medianYearValues, ...averageYearValues];
-  if (!yearRangeSource.length) {
-    yearRangeSource.push(...[averageYearValue, medianYearValue].filter(value => Number.isFinite(value)));
-  }
+  const seasonIndexRaw = vintageEntry?.[summary.seasonField];
+  const seasonIndexValue = seasonIndexRaw == null ? NaN : Number(seasonIndexRaw);
+  const seasonValues = getRigAnalysisNumericValues(modeData.vintagePayload, summary.seasonField);
+  const seasonPercentile = computePercentileFromValues(seasonIndexValue, seasonValues);
+  const seasonRank = computeRankFromValues(seasonIndexValue, seasonValues, "asc");
+  const preferredYearValue = summary.year === 'mean' ? averageYearValue : medianYearValue;
+  const yearRangeSource = getRigAnalysisNumericValues(modeData.vintagePayload, summary.yearField).filter(isValidYearValue);
+  if (Number.isFinite(preferredYearValue) && !yearRangeSource.includes(preferredYearValue)) yearRangeSource.push(preferredYearValue);
   let minYearValue = yearRangeSource.length ? Math.min(...yearRangeSource) : null;
   let maxYearValue = yearRangeSource.length ? Math.max(...yearRangeSource) : null;
   if (Number.isFinite(minYearValue) && Number.isFinite(maxYearValue) && minYearValue === maxYearValue) {
@@ -39036,14 +39817,13 @@ function renderRigAnalysisView() {
     maxYearValue += 1;
   }
   let eraLabel = "relatively boomer";
-  if (Number.isFinite(medianSeasonPercentile)) {
-    if (medianSeasonPercentile <= 25) eraLabel = "boomer";
-    else if (medianSeasonPercentile <= 50) eraLabel = "relatively boomer";
-    else if (medianSeasonPercentile < 75) eraLabel = "relatively zoomer";
+  if (Number.isFinite(seasonPercentile)) {
+    if (seasonPercentile <= 25) eraLabel = "boomer";
+    else if (seasonPercentile <= 50) eraLabel = "relatively boomer";
+    else if (seasonPercentile < 75) eraLabel = "relatively zoomer";
     else eraLabel = "zoomer";
   }
 
-  const preferredYearValue = Number.isFinite(medianYearValue) ? medianYearValue : averageYearValue;
   yearValueEl.innerText = Number.isFinite(preferredYearValue) ? preferredYearValue.toFixed(1) : "—";
   yearRangeEl.innerText = (
     Number.isFinite(minYearValue) && Number.isFinite(maxYearValue)
@@ -39140,7 +39920,7 @@ function renderRigAnalysisView() {
   yearMeanMarkerEl.style.setProperty("--rig-year-mean-color", meanMarkerColor, "important");
   yearMedianMarkerEl.style.setProperty("--rig-year-median-color", medianMarkerColor, "important");
 
-  if (Number.isFinite(meanLeftPct) && Number.isFinite(averageYearValue)) {
+  if (summary.year === 'mean' && Number.isFinite(meanLeftPct) && Number.isFinite(averageYearValue)) {
     yearMeanMarkerEl.style.display = "flex";
     yearMeanMarkerEl.style.left = `${meanLeftPct.toFixed(2)}%`;
     yearMeanTagEl.innerText = `Mean year: ${averageYearValue.toFixed(2)} (${averageSeasonText})`;
@@ -39148,7 +39928,7 @@ function renderRigAnalysisView() {
     yearMeanMarkerEl.style.display = "none";
     yearMeanTagEl.innerText = "Mean year: — (—)";
   }
-  if (Number.isFinite(medianLeftPct) && Number.isFinite(medianYearValue)) {
+  if (summary.year === 'median' && Number.isFinite(medianLeftPct) && Number.isFinite(medianYearValue)) {
     yearMedianMarkerEl.style.display = "flex";
     yearMedianMarkerEl.style.left = `${medianLeftPct.toFixed(2)}%`;
     yearMedianTagEl.innerText = `Median year: ${medianYearValue.toFixed(2)} (${medianSeasonText})`;
@@ -39157,7 +39937,7 @@ function renderRigAnalysisView() {
     yearMedianTagEl.innerText = "Median year: — (—)";
   }
   yearSubEl.innerHTML = [
-    `Era rank (older→newer): ${seasonRank != null ? `${seasonRank}/${medianSeasonValues.length}` : "—"} | Percentile ${Number.isFinite(medianSeasonPercentile) ? `${medianSeasonPercentile.toFixed(1)}%` : "—"}`,
+    `Era rank (older→newer): ${seasonRank != null ? `${seasonRank}/${seasonValues.length}` : "—"} | Percentile ${Number.isFinite(seasonPercentile) ? `${seasonPercentile.toFixed(1)}%` : "—"}`,
     `You have a ${escapeHtml(eraLabel)} list`
   ].join("<br>");
 
@@ -39245,10 +40025,10 @@ function renderRigAnalysisView() {
   if (Number.isFinite(difficultyMarkerLeftPct) && Number.isFinite(difficultyValue)) {
     difficultyMarkerEl.style.display = "flex";
     difficultyMarkerEl.style.left = `${difficultyMarkerLeftPct.toFixed(2)}%`;
-    difficultyTagEl.innerText = `Mean Difficulty: ${difficultyValue.toFixed(1)}%`;
+    difficultyTagEl.innerText = `${summary.difficultyLabel}: ${difficultyValue.toFixed(1)}%`;
   } else {
     difficultyMarkerEl.style.display = "none";
-    difficultyTagEl.innerText = "Mean Difficulty: —%";
+    difficultyTagEl.innerText = `${summary.difficultyLabel}: —%`;
   }
 
   difficultyValueEl.innerText = difficultyText;
@@ -39257,32 +40037,10 @@ function renderRigAnalysisView() {
     `Your list is ${escapeHtml(difficultyLabel)}`
   ].join("<br>");
 
-  const modeRows = getCurrentUserStatsRowsForSelectedMode();
-  const averageRigValues = modeRows
-    .map(row => getFirstFiniteNumber(row || {}, ["Rigs", "Rig count", "rig count", "rigs"]))
-    .filter(value => Number.isFinite(value));
-  const averageRig = averageRigValues.length
-    ? averageRigValues.reduce((sum, value) => sum + value, 0) / averageRigValues.length
-    : null;
-
-  const averageRigPctValues = modeRows
-    .map(row => {
-      const safeRow = row || {};
-      const rigCount = getFirstFiniteNumber(safeRow, ["Rigs", "Rig count", "rig count", "rigs"]);
-      const totalSongs = getFirstFiniteNumber(safeRow, ["Total songs", "total songs", "Total song", "total song"]);
-      if (!Number.isFinite(rigCount) || !Number.isFinite(totalSongs) || totalSongs <= 0) return null;
-      return (rigCount / totalSongs) * 100;
-    })
-    .filter(value => Number.isFinite(value));
-  const averageRigPct = averageRigPctValues.length
-    ? averageRigPctValues.reduce((sum, value) => sum + value, 0) / averageRigPctValues.length
-    : null;
-
-  avgRigValueEl.innerText = Number.isFinite(averageRig) ? averageRig.toFixed(2) : "—";
-  avgRigSubEl.innerText = "";
-
-  avgRigPctValueEl.innerText = Number.isFinite(averageRigPct) ? `${averageRigPct.toFixed(1)}%` : "—";
-  avgRigPctSubEl.innerText = "";
+  if (summary.difficulty === 'median' && difficultyEntry && difficultyRawValue == null) {
+    emptyEl.style.display = 'block';
+    emptyEl.innerText = [emptyEl.innerText, 'Median difficulty data is unavailable. Refresh the rig analysis data.'].filter(Boolean).join(' ');
+  }
 }
 
 function computeOverviewSongsSeenAndGotten() {
@@ -39501,6 +40259,7 @@ function syncRelearnVisibleAudioToggleButtons(forceIsPlaying = null) {
 
 function setRelearnAudioVolumePopoverOpen(isOpen) {
   isRelearnVolumePopoverOpen = !!isOpen;
+  relearnAudioDockVolumeBtn?.setAttribute("aria-expanded", String(isRelearnVolumePopoverOpen));
   if (!relearnAudioDockVolumePopover) return;
   clearRelearnVolumePopoverFadeTimer();
 
@@ -39568,6 +40327,98 @@ function loadRelearnAudioVolumeState() {
   }
 }
 
+function isRelearnAudioTouchVolumeControl() {
+  return Boolean(window.matchMedia?.("(hover: none), (pointer: coarse)").matches);
+}
+
+function needsRelearnAudioVolumeGraph(audio) {
+  const nav = window.navigator || {};
+  // iPadOS can report a desktop Mac user agent. Some iOS versions also echo
+  // a volume assignment without applying it to the sound, so probe + detect.
+  if (/iPad|iPhone|iPod/.test(nav.userAgent || "")
+    || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1)) return true;
+  const previous = audio.volume;
+  try {
+    audio.volume = 0.5;
+    const supported = audio.volume === 0.5;
+    audio.volume = previous;
+    return !supported;
+  } catch (_) { return true; }
+}
+
+function getRelearnAudioSourceOrigin(url) {
+  try { return new URL(url, window.location.href).origin; }
+  catch (_) { return String(url || ""); }
+}
+
+function initializeRelearnAudioVolumeGraph(audio, sourceUrl) {
+  if (!needsRelearnAudioVolumeGraph(audio)) return;
+  audio.dataset.deviceVolumeOnly = "true";
+  if (relearnAudioVolumeBlockedOrigins.has(getRelearnAudioSourceOrigin(sourceUrl))) return;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  let context, source, gain;
+  try {
+    context = new Context();
+    gain = context.createGain();
+    gain.gain.value = relearnAudioVolumePercentValue / 100;
+    gain.connect(context.destination);
+    source = context.createMediaElementSource(audio);
+    source.connect(gain);
+    // Must be set before src; otherwise Web Audio silences cross-origin media.
+    audio.crossOrigin = "anonymous";
+    audio.dataset.deviceVolumeOnly = "false";
+    relearnAudioVolumeGraph = { audio, context, source, gain };
+    try { if (window.navigator?.audioSession) window.navigator.audioSession.type = "playback"; } catch (_) {}
+  } catch (error) {
+    source?.disconnect(); gain?.disconnect();
+    if (context) Promise.resolve(context.close()).catch(() => {});
+    console.warn("In-page audio volume is unavailable; device volume remains available.", error);
+  }
+}
+
+function releaseRelearnAudioElement() {
+  const audio = relearnAudioElement;
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  }
+  const graph = relearnAudioVolumeGraph;
+  relearnAudioVolumeGraph = null;
+  relearnAudioElement = null;
+  if (graph) {
+    graph.source.disconnect(); graph.gain.disconnect();
+    Promise.resolve(graph.context.close()).catch(() => {});
+  }
+}
+
+function playRelearnAudioElement(audio, allowNativeRetry = true) {
+  const graph = relearnAudioVolumeGraph?.audio === audio ? relearnAudioVolumeGraph : null;
+  // Start/resume both APIs directly within the tap, without awaiting a fetch.
+  let resumed;
+  try {
+    resumed = graph && graph.context.state !== "running" ? graph.context.resume() : Promise.resolve();
+    return Promise.all([resumed, audio.play()]).then(() => {}).catch(error => {
+      const mediaFailure = audio.error?.code === 2 || audio.error?.code === 4 || error.name === "NotSupportedError";
+      if (!graph || !allowNativeRetry || !mediaFailure || audio !== relearnAudioElement) throw error;
+      // A third-party host without CORS can play natively but cannot enter an
+      // audio graph. Keep playback available and explain the device-only volume.
+      const url = audio.dataset.sourceUrl;
+      const position = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+      relearnAudioVolumeBlockedOrigins.add(getRelearnAudioSourceOrigin(url));
+      releaseRelearnAudioElement();
+      const retry = ensureRelearnAudioElement(url);
+      retry.src = url; retry.dataset.sourceUrl = url;
+      retry.currentTime = position;
+      return playRelearnAudioElement(retry, false);
+    });
+  } catch (error) {
+    Promise.resolve(resumed).catch(() => {});
+    return Promise.reject(error);
+  }
+}
+
 function applyRelearnAudioVolumeState(percentValue = relearnAudioVolumePercentValue) {
   const clampedPercent = Math.round(Math.max(0, Math.min(100, Number(percentValue) || 0)));
   relearnAudioVolumePercentValue = clampedPercent;
@@ -39583,14 +40434,27 @@ function applyRelearnAudioVolumeState(percentValue = relearnAudioVolumePercentVa
     // Playback and in-page volume changes also work when storage is unavailable.
   }
 
+  const graph = relearnAudioVolumeGraph?.audio === relearnAudioElement ? relearnAudioVolumeGraph : null;
+  const deviceVolumeOnly = relearnAudioElement?.dataset.deviceVolumeOnly === "true";
   if (relearnAudioElement) {
-    relearnAudioElement.volume = clampedPercent / 100;
+    // Do not attenuate twice on browsers that support element volume as well.
+    relearnAudioElement.volume = graph ? 1 : clampedPercent / 100;
+    relearnAudioElement.muted = clampedPercent === 0;
+    if (graph) graph.gain.gain.value = clampedPercent / 100;
   }
+  const muteButton = document.getElementById("relearnAudioDockMuteBtn");
+  if (muteButton) {
+    muteButton.innerText = clampedPercent === 0 ? "Unmute" : "Mute";
+    muteButton.setAttribute("aria-pressed", String(clampedPercent === 0));
+  }
+  if (relearnAudioDockVolumeSlider) relearnAudioDockVolumeSlider.disabled = deviceVolumeOnly;
+  const volumeNotice = document.getElementById("relearnAudioDockVolumeNotice");
+  if (volumeNotice) volumeNotice.hidden = !deviceVolumeOnly;
   if (relearnAudioDockVolumeSlider && Number(relearnAudioDockVolumeSlider.value) !== clampedPercent) {
     relearnAudioDockVolumeSlider.value = String(clampedPercent);
   }
   if (relearnAudioDockVolumePercent) {
-    relearnAudioDockVolumePercent.innerText = `${clampedPercent}%`;
+    relearnAudioDockVolumePercent.innerText = deviceVolumeOnly ? (clampedPercent === 0 ? "Muted" : "Device") : `${clampedPercent}%`;
   }
   if (!relearnAudioDockVolumeBtn) return;
 
@@ -39600,8 +40464,9 @@ function applyRelearnAudioVolumeState(percentValue = relearnAudioVolumePercentVa
     icon.src = dataUrl(iconPath);
     icon.alt = `Volume: ${clampedPercent}%`;
   }
-  const titleText = `Volume: ${clampedPercent}%`;
+  const titleText = deviceVolumeOnly ? "Volume controlled by your device" : `Volume: ${clampedPercent}%`;
   relearnAudioDockVolumeBtn.ariaLabel = titleText;
+  relearnAudioDockVolumeBtn.title = titleText;
 }
 
 function syncRelearnPlaybackControlState(isPlaying) {
@@ -39703,6 +40568,7 @@ function formatAudioTime(seconds) {
 }
 
 function updateRelearnAudioProgressUI(forceHide = false) {
+  updatePlaylistMediaSessionPlaybackState();
   if (!relearnAudioProgressDock || !relearnAudioProgressRange || !relearnAudioProgressCurrent || !relearnAudioProgressDuration) {
     return;
   }
@@ -39747,11 +40613,19 @@ function updateRelearnAudioProgressUI(forceHide = false) {
   }
 }
 
-function ensureRelearnAudioElement() {
+function ensureRelearnAudioElement(sourceUrl = "") {
+  if (relearnAudioElement && sourceUrl && needsRelearnAudioVolumeGraph(relearnAudioElement)) {
+    const blocked = relearnAudioVolumeBlockedOrigins.has(getRelearnAudioSourceOrigin(sourceUrl));
+    const routed = relearnAudioVolumeGraph?.audio === relearnAudioElement;
+    if ((blocked && routed) || (!blocked && relearnAudioElement.dataset.deviceVolumeOnly === "true"
+      && (window.AudioContext || window.webkitAudioContext))) releaseRelearnAudioElement();
+  }
   if (relearnAudioElement) return relearnAudioElement;
 
   relearnAudioElement = new Audio();
   relearnAudioElement.preload = "none";
+  relearnAudioElement.playsInline = true;
+  initializeRelearnAudioVolumeGraph(relearnAudioElement, sourceUrl);
   applyRelearnAudioVolumeState();
   relearnAudioElement.addEventListener("pause", () => {
     syncRelearnPlaybackControlState(false);
@@ -39816,7 +40690,7 @@ function toggleRelearnPlaybackFromControls() {
     audio.currentTime = clipStart;
   }
 
-  audio.play().catch(err => {
+  playRelearnAudioElement(audio).catch(err => {
     console.error("Failed to resume relearn song audio", err);
   });
 }
@@ -39825,7 +40699,7 @@ function toggleRelearnSongAudio(audioLink, toggleBtn, options = {}) {
   const url = String(audioLink || "").trim();
   if (!url) return;
 
-  const audio = ensureRelearnAudioElement();
+  const audio = ensureRelearnAudioElement(url);
   const currentUrl = String(audio.dataset.sourceUrl || "");
   const clipStartRaw = Number(options.startTime);
   const clipEndRaw = Number(options.endTime);
@@ -39872,7 +40746,7 @@ function toggleRelearnSongAudio(audioLink, toggleBtn, options = {}) {
     audio.currentTime = clipStart;
   }
 
-  audio.play()
+  playRelearnAudioElement(audio)
     .then(() => {
       const analyticsPlaylistSong = globalThis.AMQAnalytics && options.playlistContext
         ? getPlaylistSongByRowKey(findPlaylistById(options.playlistContext.playlistId), options.playlistContext.songRowKey)
@@ -39943,15 +40817,22 @@ if (playlistLoopDockBtn) {
   });
 }
 
+function toggleRelearnAudioMute() {
+  applyRelearnAudioVolumeState(relearnAudioVolumePercentValue > 0 ? 0
+    : Math.max(1, Math.min(100, Number(relearnAudioLastNonZeroPercentValue) || RELEARN_AUDIO_DEFAULT_VOLUME_PERCENT)));
+}
+
+const relearnAudioDockMuteBtn = document.getElementById("relearnAudioDockMuteBtn");
+if (relearnAudioDockMuteBtn) relearnAudioDockMuteBtn.addEventListener("click", toggleRelearnAudioMute);
+
 if (relearnAudioDockVolumeBtn) {
-  relearnAudioDockVolumeBtn.addEventListener("click", () => {
+  relearnAudioDockVolumeBtn.addEventListener("click", event => {
     if (relearnAudioDockVolumeBtn.disabled) return;
-    if (relearnAudioVolumePercentValue > 0) {
-      applyRelearnAudioVolumeState(0);
+    if (event.pointerType === "touch" || isRelearnAudioTouchVolumeControl()) {
+      setRelearnAudioVolumePopoverOpen(!isRelearnVolumePopoverOpen);
       return;
     }
-    const restoredPercent = Math.max(1, Math.min(100, Number(relearnAudioLastNonZeroPercentValue) || RELEARN_AUDIO_DEFAULT_VOLUME_PERCENT));
-    applyRelearnAudioVolumeState(restoredPercent);
+    toggleRelearnAudioMute();
   });
 }
 
@@ -39962,17 +40843,20 @@ if (relearnAudioDockVolumeSlider) {
 }
 
 if (relearnAudioDockVolumeWrap) {
-  relearnAudioDockVolumeWrap.addEventListener("pointerenter", () => {
+  relearnAudioDockVolumeWrap.addEventListener("pointerenter", event => {
+    if (event.pointerType === "touch" || isRelearnAudioTouchVolumeControl()) return;
     if (relearnAudioDockVolumeBtn && relearnAudioDockVolumeBtn.disabled) return;
     clearRelearnVolumePopoverFadeTimer();
     setRelearnAudioVolumePopoverOpen(true);
   });
   relearnAudioDockVolumeWrap.addEventListener("focusin", () => {
+    if (isRelearnAudioTouchVolumeControl()) return;
     if (relearnAudioDockVolumeBtn && relearnAudioDockVolumeBtn.disabled) return;
     clearRelearnVolumePopoverFadeTimer();
     setRelearnAudioVolumePopoverOpen(true);
   });
   relearnAudioDockVolumeWrap.addEventListener("focusout", event => {
+    if (isRelearnAudioTouchVolumeControl()) return;
     const nextTarget = event.relatedTarget;
     if (nextTarget instanceof Node && relearnAudioDockVolumeWrap.contains(nextTarget)) return;
     setRelearnAudioVolumePopoverOpen(false);
@@ -39980,6 +40864,7 @@ if (relearnAudioDockVolumeWrap) {
 }
 
 document.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch" || isRelearnAudioTouchVolumeControl()) return;
   if (!isRelearnVolumePopoverOpen) return;
   if (isPointerNearRelearnVolumeControl(event.clientX, event.clientY)) {
     clearRelearnVolumePopoverFadeTimer();
@@ -40005,8 +40890,9 @@ document.addEventListener("keydown", event => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  if (resetAllTrendZoomCharts()) {
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  const resetYearCharts = resetRigListYearZoom();
+  if (resetAllTrendZoomCharts() || resetYearCharts) {
     event.preventDefault();
   }
 });
